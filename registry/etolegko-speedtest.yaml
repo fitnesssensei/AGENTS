@@ -1,0 +1,22 @@
+# Карточка проекта для реестра harness.
+# Факты сняты с репозитория 2026-11-21: один скрипт + тесты, импорты только из stdlib.
+name: etolegko-speedtest
+aliases: ["etolegko", "speedtest", "тест скорости"]
+entity: тестовое задание     # рядом лежит файл постановки EtoLegkoZadan.txt
+path: /Users/rustamismagilov/Desktop/etolegko-speedtest
+stack:
+  language: Python
+  libs: "стандартная библиотека (argparse, urllib.request, dataclasses)"
+  entrypoints: ["speedtest.py"]
+  tests: "каталог tests/"
+db: "нет"
+deploy: "не задано — уточнить у человека"
+main_branch: main
+git_remote: git@github.com:fitnesssensei/etolegko-speedtest.git
+ci: "не найдено в репозитории"
+server: null
+context: projects/etolegko-speedtest/
+agent_rules:
+  - "тесты без реальной сети: внешние запросы не выполнять"
+gotchas: []
+last_commit: "2026-11-18 — время"

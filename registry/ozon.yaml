@@ -1,0 +1,30 @@
+# Карточка проекта для реестра harness.
+# Факты сняты с папки проекта 2026-11-21: это НЕ git-репозиторий, истории правок нет.
+name: ozon
+aliases: ["ozon", "книг гора", "парсер ozon", "магазины ozon", "knig-gora"]
+entity: работа          # сбор каталога своих магазинов на Ozon
+path: /Users/rustamismagilov/Desktop/ozon
+stack:
+  language: Python
+  libs: "стандартная библиотека + Playwright (async) — единственная внешняя зависимость"
+  entrypoints: ["knig-gora/prototype/poc_ozon_prices.py", "knig-gora/prototype/download_images.py", "knig-gora/prototype/repair.py", "knig-gora/prototype/build_books_json.py", "knig-gora/prototype/make_gallery_html.py"]
+  config: "knig-gora/prototype/shop_config.py — единственный источник параметров магазина"
+  tests: "unittest, knig-gora/tests/ (4 файла) + фикстуры в knig-gora/fixtures/"
+db: "нет — JSON-файлы (_books.json, books.json) и фото на диске"
+deploy: "не применимо — локальные скрипты сбора, ничего не выкатывается"
+main_branch: null       # git-репозитория нет
+git_remote: null
+ci: null
+server: null
+data: "5 магазинов, 1 902 книги, 10 424 фото, ~5,7 ГБ на диске"
+context: projects/ozon/
+agent_rules:
+  - "не запускать полный прогон download_images.py без явного «да» — гигабайты и долгий сбор"
+  - "правки shop_config.py влияют на все скрипты сразу"
+  - "данные в папках магазинов не править руками"
+gotchas:
+  - "не git-репозиторий: истории и откатов нет, перед правкой скрипта нужна копия"
+  - "requirements.txt нет: версия Playwright не зафиксирована"
+  - "цифры в ozon.md — снимок на 19.11.2026, актуальные — в <папка>/_books.json"
+  - "без ensure_adult() карточки 18+ приходят заглушкой"
+last_commit: null

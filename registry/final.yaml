@@ -1,0 +1,29 @@
+# Карточка проекта для реестра harness.
+# Все факты ниже сняты с самого репозитория 2026-11-21; догадки не вписаны.
+name: final
+aliases: ["keitaro-wrapper", "keitaro", "обёртка keitaro", "финал"]
+# Откуда сущность: в pyproject.toml прямо написано "Тестовое задание ETOLEGKO".
+entity: тестовое задание
+path: /Users/rustamismagilov/Desktop/final
+stack:
+  language: "Python >=3.12,<3.14"
+  framework: FastAPI + Uvicorn (Jinja2 для страниц)
+  orm: SQLAlchemy 2 (async) + Alembic
+  http_client: httpx (обёртка над Keitaro Admin API)
+  tests: pytest, pytest-asyncio, respx
+  lint: ruff
+# Обе СУБД объявлены в зависимостях: asyncpg и aiosqlite.
+# Что используется в проде — не проверено, надо уточнить.
+db: "PostgreSQL (asyncpg) и/или SQLite (aiosqlite) — уточнить"
+# В репозитории есть Dockerfile и docker-compose.yml, но как выкатывается — неизвестно.
+deploy: "не задано — уточнить у человека"
+main_branch: main
+git_remote: null        # origin не настроен, репозиторий локальный
+ci: "не найдено в репозитории"
+server: null            # описание сервера отсутствует
+context: projects/final/
+agent_rules:
+  - "схему БД менять только миграциями Alembic и с подтверждением человека"
+  - "внешний Keitaro API не вызывать в тестах — только respx"
+gotchas: []             # грабли пока не зафиксированы
+last_commit: "2026-11-20 — docs со скриншотами."

@@ -1,0 +1,27 @@
+# Карточка проекта для реестра harness.
+# Факты сняты с репозитория 2026-11-21: импорты в *.py — только стандартная библиотека.
+name: libex
+aliases: ["libex", "парсер libex", "libex parser"]
+entity: "не задано — уточнить (личное или рабочее)"
+path: /Users/rustamismagilov/Desktop/Libex
+stack:
+  language: Python
+  # Сторонних зависимостей не найдено: urllib, json, pathlib, ThreadPoolExecutor.
+  libs: "стандартная библиотека (urllib, http.cookiejar, concurrent.futures)"
+  entrypoints: ["libex_parser.py", "libex_detail_worker.py", "merge_json.py", "clean_json.py", "analyze_pagination.py"]
+  tests: "каталог tests/"
+db: "нет — данные в JSON-файлах (JSONS/, vBaze/)"
+deploy: "не задано — уточнить у человека (есть timer.sh, похоже на запуск по расписанию)"
+main_branch: main
+git_remote: git@github.com:fitnesssensei/libex.git
+ci: "не найдено в репозитории"
+server: null
+context: projects/libex/
+agent_rules:
+  - "парсер ходит через прокси (setup_proxy) — не убирать и не хардкодить адреса"
+  - "REQUEST_DELAY соблюдать, иначе бан по IP"
+gotchas:
+  # Проверено 2026-11-21: README описывает другой проект, кода которого здесь нет.
+  - "README.md не соответствует репозиторию (описывает «Музыкальный каталог» на FastAPI) — верить коду"
+  - "libex.md содержит рабочие креды прокси — файл не в git, не коммитить и значения в память не писать"
+last_commit: "2026-09-30 — склейка теперь сразу с чисткой"

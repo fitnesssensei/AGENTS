@@ -1,0 +1,522 @@
+#!/usr/bin/env python3
+"""bin/memory — единственная точка, через которую агент работает с памятью архива.
+
+Зачем: архив растёт, а контекст модели — нет. Поэтому все команды отдают только
+выжимку и честно пишут, если вывод обрезан.
+
+Команды:
+  ctx <проект>            карточка проекта + последние сессии + открытые задачи
+  find <текст>            поиск по записям памяти (можно сузить --project/--type)
+  new <тип>               создать запись по шаблону из docs/templates/
+  issue <действие>        список / смена статуса задачи
+  next                    взять следующую задачу из очереди
+  toc <файл>              оглавление markdown-файла (заголовки с номерами строк)
+  news                    активные записи NEWS
+  check                   проверка целостности реестра и записей
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import re
+import sys
+from pathlib import Path
+
+try:
+    import yaml
+except ImportError:  # pragma: no cover - проверяется в тестах отдельно
+    sys.exit("нужен PyYAML: python3 -m pip install pyyaml")
+
+# Корень архива — на уровень выше bin/, чтобы утилиту можно было вызывать откуда угодно.
+ROOT = Path(__file__).resolve().parent.parent
+# Предел вывода в символах: примерно 1.5k токенов, дальше контекст забивается.
+LIMIT = 6000
+
+FRONT_RE = re.compile(r"\A---\s*\n(.*?)\n---\s*\n", re.S)
+
+# Транслитерация для имён файлов: заголовки у нас русские, а имена файлов — латиницей.
+TRANS = {
+    "а": "a", "б": "b", "в": "v", "г": "g", "д": "d", "е": "e", "ё": "e",
+    "ж": "zh", "з": "z", "и": "i", "й": "y", "к": "k", "л": "l", "м": "m",
+    "н": "n", "о": "o", "п": "p", "р": "r", "с": "s", "т": "t", "у": "u",
+    "ф": "f", "х": "h", "ц": "c", "ч": "ch", "ш": "sh", "щ": "sch", "ъ": "",
+    "ы": "y", "ь": "", "э": "e", "ю": "yu", "я": "ya",
+}
+
+
+def out(text: str, limit: int = LIMIT) -> None:
+    """Печать с обрезкой: лучше честная выжимка, чем 2000 строк в контекст."""
+    if len(text) > limit:
+        text = text[:limit].rstrip() + "\n… обрезано, сузь запрос"
+    print(text)
+
+
+def die(message: str, code: int = 1) -> None:
+    print(f"ошибка: {message}", file=sys.stderr)
+    sys.exit(code)
+
+
+def slug(text: str) -> str:
+    """Русский заголовок → безопасное имя файла."""
+    lowered = "".join(TRANS.get(ch, ch) for ch in text.lower())
+    cleaned = re.sub(r"[^a-z0-9]+", "-", lowered).strip("-")
+    return cleaned[:40] or "record"
+
+
+def load_registry(root: Path) -> dict[str, dict]:
+    """Читаем все карточки реестра: имя → карточка."""
+    cards: dict[str, dict] = {}
+    for path in sorted((root / "registry").glob("*.yaml")):
+        try:
+            data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        except yaml.YAMLError as exc:
+            die(f"битый yaml в {path.name}: {exc}")
+        name = str(data.get("name") or path.stem)
+        data["_file"] = path.name
+        cards[name] = data
+    return cards
+
+
+def find_card(cards: dict[str, dict], needle: str) -> dict | None:
+    """Ищем проект по имени или алиасу (без учёта регистра, по вхождению)."""
+    target = needle.strip().lower()
+    for name, card in cards.items():
+        if name.lower() == target:
+            return card
+    for card in cards.values():
+        variants = [str(card.get("name", ""))] + [str(a) for a in card.get("aliases") or []]
+        if any(target in variant.lower() for variant in variants if variant):
+            return card
+    return None
+
+
+def load_records(root: Path) -> list[dict]:
+    """Все записи памяти с разобранной yaml-шапкой."""
+    records: list[dict] = []
+    for path in sorted((root / "memory").rglob("*.md")):
+        text = path.read_text(encoding="utf-8")
+        meta: dict = {}
+        match = FRONT_RE.match(text)
+        if match:
+            try:
+                meta = yaml.safe_load(match.group(1)) or {}
+            except yaml.YAMLError:
+                meta = {"_error": "битая шапка"}
+        else:
+            meta = {"_error": "нет шапки"}
+        records.append(
+            {
+                "path": path,
+                "rel": str(path.relative_to(root)),
+                "meta": meta,
+                "text": text,
+                "body": text[match.end():] if match else text,
+            }
+        )
+    return records
+
+
+# ─────────────────────────── вспомогательные ───────────────────────────
+
+
+def render_card(card: dict, root: Path) -> str:
+    """Короткая выжимка карточки — только то, что нужно перед работой."""
+    lines = [f"# {card.get('name')}   ({card.get('_file')})"]
+    path = card.get("path")
+    exists = "есть" if path and Path(str(path)).is_dir() else "НЕТ на диске"
+    lines.append(f"путь: {path} ({exists})")
+    lines.append(f"ветка: {card.get('main_branch')}   remote: {card.get('git_remote')}")
+    stack = card.get("stack") or {}
+    if isinstance(stack, dict):
+        lines.append("стек: " + "; ".join(f"{k}={v}" for k, v in stack.items()))
+    else:
+        lines.append(f"стек: {stack}")
+    lines.append(f"БД: {card.get('db')}")
+    lines.append(f"деплой: {card.get('deploy')}")
+    lines.append(f"сущность: {card.get('entity')}")
+    context = card.get("context")
+    ctx_path = root / str(context) if context else None
+    if ctx_path and ctx_path.is_dir():
+        files = sorted(p.name for p in ctx_path.glob("*.md"))
+        lines.append(f"контекст: {context} ({', '.join(files)})")
+    else:
+        lines.append(f"контекст: {context} (нет папки)")
+    for rule in card.get("agent_rules") or []:
+        lines.append(f"правило: {rule}")
+    for gotcha in card.get("gotchas") or []:
+        lines.append(f"грабли: {gotcha}")
+    return "\n".join(lines)
+
+
+def project_records(records: list[dict], card: dict, rtype: str | None = None) -> list[dict]:
+    """Записи памяти этого проекта (по имени и алиасам)."""
+    names = {str(card.get("name", "")).lower()}
+    names.update(str(a).lower() for a in card.get("aliases") or [])
+    result = []
+    for rec in records:
+        meta = rec["meta"]
+        if rtype and str(meta.get("type", "")).upper() != rtype:
+            continue
+        if str(meta.get("project", "")).lower() in names:
+            result.append(rec)
+    # Свежие сверху: дата из шапки, при равенстве — путь.
+    result.sort(key=lambda r: (str(r["meta"].get("date", "")), r["rel"]), reverse=True)
+    return result
+
+
+def first_heading(body: str) -> str:
+    for line in body.splitlines():
+        if line.startswith("# "):
+            return line[2:].strip()
+    return ""
+
+
+def cmd_ctx(args, root: Path) -> int:
+    cards = load_registry(root)
+    card = find_card(cards, args.project)
+    if not card:
+        die(f"проект «{args.project}» не найден в registry/")
+    records = load_records(root)
+    parts = [render_card(card, root)]
+
+    sessions = project_records(records, card, "SESSION")[:3]
+    if sessions:
+        parts.append("последние сессии:")
+        for rec in sessions:
+            parts.append(f"  {rec['meta'].get('date')} — {first_heading(rec['body']) or rec['rel']}")
+
+    open_issues = [
+        rec
+        for rec in project_records(records, card, "ISSUE")
+        if str(rec["meta"].get("status", "")).upper() in {"OPEN", "IN_PROGRESS"}
+    ]
+    if open_issues:
+        parts.append("открытые задачи:")
+        for rec in open_issues:
+            parts.append(
+                f"  {rec['meta'].get('date')} [{rec['meta'].get('status')}] {first_heading(rec['body'])}"
+                f"  ({rec['path'].stem})"
+            )
+    out("\n".join(parts))
+    return 0
+
+
+def cmd_find(args, root: Path) -> int:
+    project_name = None
+    if args.project:
+        card = find_card(load_registry(root), args.project)
+        if not card:
+            die(f"проект «{args.project}» не найден в registry/")
+        project_name = str(card.get("name", "")).lower()
+
+    query = args.query.lower()
+    hits: list[tuple[dict, str]] = []
+    for rec in load_records(root):
+        meta = rec["meta"]
+        if args.type and str(meta.get("type", "")).upper() != args.type.upper():
+            continue
+        if project_name and str(meta.get("project", "")).lower() != project_name:
+            continue
+        if query not in rec["text"].lower():
+            continue
+        line = next((ln.strip() for ln in rec["body"].splitlines() if query in ln.lower()), "")
+        hits.append((rec, line))
+
+    if not hits:
+        out("ничего не найдено — сузь или измени запрос")
+        return 0
+
+    lines = []
+    for rec, line in hits[: args.limit]:
+        meta = rec["meta"]
+        lines.append(f"{meta.get('date')} {meta.get('type')} {meta.get('project')} — {rec['rel']}")
+        if line:
+            lines.append(f"    {line[:160]}")
+    if len(hits) > args.limit:
+        lines.append(f"… всего совпадений {len(hits)}, показаны первые {args.limit}")
+    out("\n".join(lines))
+    return 0
+
+
+# ─────────────────────────── создание и статусы ───────────────────────────
+
+TYPE_NAMES = {
+    "session": "SESSION",
+    "issue": "ISSUE",
+    "decision": "DECISION",
+    "spec": "SPEC",
+    "review": "REVIEW",
+    "news": "NEWS",
+    "knowledge": "KNOWLEDGE",
+}
+OPEN_STATES = {"OPEN", "IN_PROGRESS", "BLOCKED"}
+PRIORITY = {"high": 0, "normal": 1, "low": 2}
+
+
+def cmd_new(args, root: Path) -> int:
+    """Создаём запись строго по шаблону: одинаковый формат, дата ставится сама."""
+    rtype = TYPE_NAMES.get(args.type.lower())
+    if not rtype:
+        die(f"неизвестный тип «{args.type}», допустимо: {', '.join(sorted(TYPE_NAMES))}")
+    template = root / "docs" / "templates" / f"{rtype.lower()}.md"
+    if not template.is_file():
+        die(f"нет шаблона {template.relative_to(root)}")
+
+    project = "-"
+    if args.project and args.project != "-":
+        card = find_card(load_registry(root), args.project)
+        if not card:
+            die(f"проект «{args.project}» не в реестре — сначала заведите карточку")
+        project = str(card.get("name"))
+
+    today = dt.date.today()
+    text = template.read_text(encoding="utf-8")
+    text = text.replace("ГГГГ-ММ-ДД", today.isoformat())
+    text = text.replace('project: <имя из registry/ или "-">', f"project: {project}")
+    tags = [t.strip() for t in (args.tags or "").split(",") if t.strip()]
+    text = text.replace("tags: []", "tags: [" + ", ".join(tags) + "]")
+    text = re.sub(rf"^# {rtype}: .*$", f"# {rtype}: {args.title}", text, count=1, flags=re.M)
+
+    target_dir = root / "memory" / f"{today.year}" / f"{today.month:02d}"
+    target_dir.mkdir(parents=True, exist_ok=True)
+    target = target_dir / f"{today.isoformat()}-{rtype.lower()}-{slug(args.title)}.md"
+    if target.exists():
+        die(f"файл уже существует: {target.relative_to(root)}")
+    target.write_text(text, encoding="utf-8")
+    print(f"создано: {target.relative_to(root)}")
+    return 0
+
+
+def cmd_issue(args, root: Path) -> int:
+    """Список задач или смена статуса. Утилита пишет факт, закрывает задачи человек."""
+    issues = [r for r in load_records(root) if str(r["meta"].get("type", "")).upper() == "ISSUE"]
+
+    if args.action == "list":
+        active = [r for r in issues if str(r["meta"].get("status", "")).upper() in OPEN_STATES]
+        if not active:
+            out("открытых задач нет")
+            return 0
+        active.sort(key=lambda r: (str(r["meta"].get("date", "")), r["rel"]))
+        lines = [
+            f"{r['meta'].get('status'):<12} {r['meta'].get('date')} {r['meta'].get('project')}"
+            f" — {first_heading(r['body'])}  ({r['path'].stem})"
+            for r in active
+        ]
+        out("\n".join(lines))
+        return 0
+
+    if not args.target:
+        die("нужен id задачи — имя файла без .md (см. memory issue list)")
+    matches = [r for r in issues if args.target in r["path"].stem]
+    if not matches:
+        die(f"задача «{args.target}» не найдена")
+    if len(matches) > 1:
+        die("подходит несколько задач: " + ", ".join(r["path"].stem for r in matches))
+
+    record = matches[0]
+    new_status = {"start": "IN_PROGRESS", "done": "DONE", "block": "BLOCKED"}[args.action]
+    match = FRONT_RE.match(record["text"])
+    if not match:
+        die(f"у записи нет yaml-шапки: {record['rel']}")
+    head, body = match.group(1), record["text"][match.end():]
+    old = re.search(r"^status:\s*(\S+)", head, re.M)
+    old_status = old.group(1) if old else "?"
+    head = re.sub(r"^status:.*$", f"status: {new_status}", head, count=1, flags=re.M)
+
+    line = f"- {dt.date.today().isoformat()} — статус {old_status} → {new_status}"
+    if args.comment:
+        line += f": {args.comment}"
+    # Раздел «История» в шаблоне последний, поэтому строка дописывается в конец файла.
+    record["path"].write_text(
+        "---\n" + head + "\n---\n" + body.rstrip() + "\n" + line + "\n", encoding="utf-8"
+    )
+    print(f"обновлено: {record['rel']} — {new_status}")
+    return 0
+
+
+def cmd_next(args, root: Path) -> int:
+    """Очередь: самая приоритетная открытая задача, с выжимкой постановки."""
+    issues = [
+        r
+        for r in load_records(root)
+        if str(r["meta"].get("type", "")).upper() == "ISSUE"
+        and str(r["meta"].get("status", "")).upper() == "OPEN"
+    ]
+    if not issues:
+        out("очередь пуста — открытых задач OPEN нет")
+        return 0
+    issues.sort(
+        key=lambda r: (
+            PRIORITY.get(str(r["meta"].get("priority", "normal")).lower(), 1),
+            str(r["meta"].get("date", "")),
+        )
+    )
+    issue = issues[0]
+    body_lines = [ln for ln in issue["body"].splitlines() if ln.strip()][:14]
+    out(
+        "\n".join(
+            [
+                f"задача: {first_heading(issue['body'])}",
+                f"файл: {issue['rel']}",
+                f"проект: {issue['meta'].get('project')}   приоритет: {issue['meta'].get('priority')}",
+                "",
+                "\n".join(body_lines),
+            ]
+        )
+    )
+    return 0
+
+
+def cmd_toc(args, root: Path) -> int:
+    """Оглавление markdown: большой файл читаем по заголовкам, а не целиком."""
+    path = Path(args.file)
+    if not path.is_absolute():
+        path = root / path
+    if not path.is_file():
+        die(f"файл не найден: {args.file}")
+
+    lines = []
+    in_fence = False
+    for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
+        if line.startswith("```"):
+            in_fence = not in_fence
+            continue
+        if not in_fence and line.startswith("#"):
+            lines.append(f"{number:>5}: {line.strip()}")
+    out("\n".join(lines[: args.limit]) if lines else "заголовков нет")
+    return 0
+
+
+def cmd_news(args, root: Path) -> int:
+    """Активные NEWS: временные запреты и события, которые читают на старте."""
+    today = dt.date.today().isoformat()
+    items = []
+    for rec in load_records(root):
+        meta = rec["meta"]
+        if str(meta.get("type", "")).upper() != "NEWS":
+            continue
+        if str(meta.get("status", "active")).lower() != "active":
+            continue
+        if str(meta.get("expires") or "9999-12-31") < today:
+            continue
+        items.append(
+            f"{meta.get('date')} [{meta.get('project')}] {first_heading(rec['body'])} — {rec['rel']}"
+        )
+    out("\n".join(items) if items else "активных новостей нет")
+    return 0
+
+
+def cmd_check(args, root: Path) -> int:
+    """Целостность: карточки, алиасы, шаблоны, записи памяти.
+
+    problems — структурные поломки (ломают работу утилит) → код выхода 1.
+    notes — известные пробелы данных (deploy не заполнен) → только предупреждение.
+    """
+    problems: list[str] = []
+    notes: list[str] = []
+    cards = load_registry(root)
+    aliases: dict[str, str] = {}
+    for name, card in cards.items():
+        for field in ("name", "path", "main_branch", "db", "deploy", "context"):
+            if field not in card:
+                problems.append(f"{card['_file']}: нет поля {field}")
+        if not Path(str(card.get("path", ""))).is_dir():
+            problems.append(f"{card['_file']}: path не существует на диске")
+        if not (root / str(card.get("context", ""))).is_dir():
+            problems.append(f"{card['_file']}: папки контекста нет")
+        if "не задано" in str(card.get("deploy")):
+            notes.append(f"{card['_file']}: deploy не заполнен (открытый ISSUE по реестру)")
+        for alias in card.get("aliases") or []:
+            key = str(alias).lower()
+            if key in aliases and aliases[key] != name:
+                problems.append(f"алиас «{alias}» встречается у {name} и {aliases[key]}")
+            aliases[key] = name
+
+    for rtype in TYPE_NAMES.values():
+        if not (root / "docs" / "templates" / f"{rtype.lower()}.md").is_file():
+            problems.append(f"нет шаблона docs/templates/{rtype.lower()}.md")
+
+    known_projects = {k.lower() for k in cards} | set(aliases)
+    records = load_records(root)
+    for rec in records:
+        meta = rec["meta"]
+        if "_error" in meta:
+            problems.append(f"{rec['rel']}: {meta['_error']}")
+            continue
+        if str(meta.get("type", "")).upper() not in TYPE_NAMES.values():
+            problems.append(f"{rec['rel']}: неизвестный тип {meta.get('type')!r}")
+        project = str(meta.get("project", ""))
+        if project not in ("-", "") and project.lower() not in known_projects:
+            problems.append(f"{rec['rel']}: проект {project!r} отсутствует в реестре")
+
+    if problems:
+        out("найдены проблемы:\n" + "\n".join(f"- {p}" for p in problems))
+        return 1
+    summary = (
+        f"всё в порядке: карточек {len(cards)}, записей памяти {len(records)}, "
+        f"шаблонов {len(TYPE_NAMES)}"
+    )
+    if notes:
+        summary += "\nпредупреждения:\n" + "\n".join(f"- {n}" for n in notes)
+    out(summary)
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="memory", description="Работа с памятью архива: только выжимки"
+    )
+    parser.add_argument("--root", default=str(ROOT), help="корень архива (для тестов)")
+    sub = parser.add_subparsers(dest="cmd", required=True)
+
+    p = sub.add_parser("ctx", help="контекст проекта")
+    p.add_argument("project")
+    p.set_defaults(func=cmd_ctx)
+
+    p = sub.add_parser("find", help="поиск по записям памяти")
+    p.add_argument("query")
+    p.add_argument("--project")
+    p.add_argument("--type")
+    p.add_argument("-n", "--limit", type=int, default=10)
+    p.set_defaults(func=cmd_find)
+
+    p = sub.add_parser("new", help="создать запись по шаблону")
+    p.add_argument("type")
+    p.add_argument("--project", default="-")
+    p.add_argument("--title", required=True)
+    p.add_argument("--tags", default="")
+    p.set_defaults(func=cmd_new)
+
+    p = sub.add_parser("issue", help="задачи: список и смена статуса")
+    p.add_argument("action", choices=["list", "start", "done", "block"])
+    p.add_argument("target", nargs="?")
+    p.add_argument("--comment", default="")
+    p.set_defaults(func=cmd_issue)
+
+    p = sub.add_parser("next", help="следующая задача из очереди")
+    p.set_defaults(func=cmd_next)
+
+    p = sub.add_parser("toc", help="оглавление markdown-файла")
+    p.add_argument("file")
+    p.add_argument("-n", "--limit", type=int, default=60)
+    p.set_defaults(func=cmd_toc)
+
+    p = sub.add_parser("news", help="активные новости")
+    p.set_defaults(func=cmd_news)
+
+    p = sub.add_parser("check", help="проверка целостности архива")
+    p.set_defaults(func=cmd_check)
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    root = Path(args.root).resolve()
+    if not (root / "registry").is_dir():
+        die(f"это не архив harness: нет registry/ в {root}")
+    return args.func(args, root)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

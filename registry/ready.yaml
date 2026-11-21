@@ -1,0 +1,33 @@
+# Карточка проекта для реестра harness.
+# Факты сняты с репозитория 2026-11-21 (README, requirements.txt, settings.py, git-ветки).
+name: ready
+aliases: ["ready", "админка книг", "django админка", "подготовка ozon"]
+entity: работа          # админка магазина + подготовка товаров для Ozon
+path: /Users/rustamismagilov/Desktop/ready
+stack:
+  language: Python
+  framework: Django 5.1.4
+  orm: Django ORM
+  extra: openpyxl (Excel и шаблон Ozon), python-decouple (.env), PyYAML
+  tests: "Django TestCase, admin_panel/tests.py — 25 тестов"
+db: "PostgreSQL (psycopg2-binary 2.9.10)"
+# Проверено по README, раздел 15: git pull + migrate + collectstatic + systemctl restart gunicorn.
+deploy: "вручную по SSH: git push origin main → на сервере git pull → migrate → collectstatic → restart gunicorn"
+main_branch: main
+git_remote: git@github.com:fitnesssensei/ready.git
+branches:
+  production: "состояние, совпадающее с сервером"
+  other: ["feature/filters", "feature/zip-export", "feature/avito-xml", "fix-tnved", "backup-*"]
+ci: "не найдено в репозитории"
+# Хост и пользователь есть в README (раздел 15); паролей в архиве нет.
+server: "VDS (v3144166.hosted-by-vdsina.ru), каталог /home/<user>/ready, gunicorn + systemd"
+context: projects/ready/
+agent_rules:
+  - "правки только через git, на сервере руками не править — уже приводило к расхождению с origin/main"
+  - "в прод (migrate/collectstatic/restart gunicorn) — только с явного «да» человека"
+  - "значения из .env не читать и не выводить"
+gotchas:
+  - "README ссылается на доки.md, фактически файл — READdoki.md"
+  - "README описывает admin_panel/storage_s3.py и настройки PHOTO_S3_*/YC_S3_* — кода и настроек нет"
+  - "ALLOWED_HOSTS по умолчанию '*'"
+last_commit: "2026-09-27 — Мержит feature/filters в main: фильтр «Кем добавлена» с мультивыбором, тесты и README"

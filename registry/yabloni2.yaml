@@ -1,0 +1,28 @@
+# Карточка проекта для реестра harness.
+# Факты сняты с репозитория 2026-11-21: приложения = папки Django, deps = requirements.txt.
+name: yabloni2
+aliases: ["яблони", "магазин яблонь", "yabloni"]
+entity: "не задано — уточнить (личное или рабочее)"
+path: /Users/rustamismagilov/Desktop/yabloni2
+stack:
+  language: Python
+  framework: Django 6.0.2 + django-crispy-forms / crispy-bootstrap5
+  orm: Django ORM
+  extra: Pillow (картинки), django-multiupload (загрузка), WeasyPrint (PDF заказов)
+  tests: "в репозитории тестового каталога не найдено — уточнить"
+apps: ["blog", "cart", "catalog", "core", "faq", "orders", "reviews", "config"]
+db: "PostgreSQL (psycopg2-binary 2.9.11)"
+deploy: "не задано — уточнить у человека (инструкция лежит локально в rustam-agent-deploy.md и в git не попадает)"
+main_branch: main
+git_remote: git@github.com:fitnesssensei/yabloni.git
+ci: "не найдено в репозитории"
+server: null
+context: projects/yabloni2/
+agent_rules:
+  - "секреты только в .env, в репозиторий не добавлять"
+  - "не менять схему БД без миграций и подтверждения"
+gotchas:
+  # Проверено: две локальные копии с одинаковым remote.
+  - "две копии одного репозитория: Desktop/yabloni2 (свежее, 2026-10-01) и Desktop/Рустам/yabloni2 (2026-09-29) — работать в Desktop/yabloni2"
+  - "README называет Django 5.2.7, фактически 6.0.2 — верить requirements.txt"
+last_commit: "2026-10-01 — gitignore: локальная инструкция по выкладке не попадает в репозиторий"
