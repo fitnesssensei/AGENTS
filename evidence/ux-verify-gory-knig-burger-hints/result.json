@@ -1,0 +1,1418 @@
+{
+  "c1": {
+    "state": {
+      "url": "http://192.168.1.241:8000/mobile.html?hints=1",
+      "vw": 390,
+      "vh": 844,
+      "dpr": 2,
+      "hintsOpen": true,
+      "ariaHidden": "false",
+      "counter": "Шаг 1 из 5",
+      "title": "Меню разделов",
+      "text": "Кнопка-бургер открывает меню на весь экран: рубрики, авторы, уценённые книги и вход.",
+      "dotCount": 5,
+      "dotActiveIdx": 0,
+      "buttons": [
+        "Пропустить",
+        "Дальше"
+      ],
+      "nextHit": {
+        "topClass": "btn btn--sm btn--primary",
+        "isButton": true
+      },
+      "skipHit": {
+        "topClass": "btn btn--sm btn--ghost",
+        "isButton": true
+      },
+      "burger": {
+        "x": 328,
+        "y": 6,
+        "w": 46,
+        "h": 46,
+        "right": 374,
+        "bottom": 52,
+        "cx": 351,
+        "cy": 29
+      },
+      "burgerHit": {
+        "topClass": "hints__spot",
+        "isButton": false
+      },
+      "spot": {
+        "x": 322,
+        "y": 0,
+        "w": 58,
+        "h": 58,
+        "right": 380,
+        "bottom": 58,
+        "cx": 351,
+        "cy": 29
+      },
+      "bubble": {
+        "x": 58,
+        "y": 64,
+        "w": 320,
+        "h": 228.1,
+        "right": 378,
+        "bottom": 292.1,
+        "cx": 218,
+        "cy": 178.1
+      },
+      "arrow": {
+        "x": 341.1,
+        "y": 55.1,
+        "w": 19.8,
+        "h": 19.8,
+        "right": 360.9,
+        "bottom": 74.9,
+        "cx": 351,
+        "cy": 65
+      },
+      "arrowClass": "hints__arrow is-top",
+      "search": {
+        "x": 53,
+        "y": 79,
+        "w": 308,
+        "h": 30.4,
+        "right": 361,
+        "bottom": 109.4,
+        "cx": 207,
+        "cy": 94.2
+      },
+      "filterBtn": {
+        "x": 275.4,
+        "y": 365,
+        "w": 98.6,
+        "h": 36,
+        "right": 374,
+        "bottom": 401,
+        "cx": 324.7,
+        "cy": 383
+      },
+      "firstCard": {
+        "x": 16,
+        "y": 418,
+        "w": 172,
+        "h": 428.6,
+        "right": 188,
+        "bottom": 846.6,
+        "cx": 102,
+        "cy": 632.3
+      },
+      "tabbar": {
+        "x": 0,
+        "y": 788.4,
+        "w": 390,
+        "h": 55.6,
+        "right": 390,
+        "bottom": 844,
+        "cx": 195,
+        "cy": 816.2
+      },
+      "tools": {
+        "x": 328,
+        "y": 6,
+        "w": 46,
+        "h": 46,
+        "right": 374,
+        "bottom": 52,
+        "cx": 351,
+        "cy": 29
+      },
+      "sideFilters": null,
+      "hasMenuPanel": true,
+      "scrollW": 390,
+      "clientW": 390,
+      "bodyScrollW": 390
+    },
+    "geo": {
+      "spotPad": {
+        "left": -6,
+        "top": -6,
+        "right": -6,
+        "bottom": -6
+      },
+      "targetInsideSpot": true,
+      "bubbleOverTargetArea": 0,
+      "bubbleOverTargetPctOfTarget": 0.0,
+      "bubbleOverSpotArea": 0,
+      "bubbleInViewport": true,
+      "bubbleBox": {
+        "x": 58,
+        "y": 64,
+        "w": 320,
+        "h": 228.1,
+        "right": 378,
+        "bottom": 292.1,
+        "cx": 218,
+        "cy": 178.1
+      },
+      "arrowOnBubbleEdge": true,
+      "arrowCenterDxFromTargetCenter": 0,
+      "arrowTipGapToTarget": 3.1,
+      "arrowPointsAtTarget": true
+    },
+    "shot": "/Users/rustamismagilov/Desktop/AGENTS/evidence/ux-verify-gory-knig-burger-hints/c1-01-mobile-step1-burger-390x844.png"
+  },
+  "c2": {
+    "steps": [
+      {
+        "step": 1,
+        "shot": "/Users/rustamismagilov/Desktop/AGENTS/evidence/ux-verify-gory-knig-burger-hints/c2-01-step1-burger-390x844.png",
+        "state": {
+          "url": "http://192.168.1.241:8000/mobile.html?hints=1",
+          "vw": 390,
+          "vh": 844,
+          "dpr": 2,
+          "hintsOpen": true,
+          "ariaHidden": "false",
+          "counter": "Шаг 1 из 5",
+          "title": "Меню разделов",
+          "text": "Кнопка-бургер открывает меню на весь экран: рубрики, авторы, уценённые книги и вход.",
+          "dotCount": 5,
+          "dotActiveIdx": 0,
+          "buttons": [
+            "Пропустить",
+            "Дальше"
+          ],
+          "nextHit": {
+            "topClass": "btn btn--sm btn--primary",
+            "isButton": true
+          },
+          "skipHit": {
+            "topClass": "btn btn--sm btn--ghost",
+            "isButton": true
+          },
+          "burger": {
+            "x": 328,
+            "y": 6,
+            "w": 46,
+            "h": 46,
+            "right": 374,
+            "bottom": 52,
+            "cx": 351,
+            "cy": 29
+          },
+          "burgerHit": {
+            "topClass": "hints__spot",
+            "isButton": false
+          },
+          "spot": {
+            "x": 322,
+            "y": 0,
+            "w": 58,
+            "h": 58,
+            "right": 380,
+            "bottom": 58,
+            "cx": 351,
+            "cy": 29
+          },
+          "bubble": {
+            "x": 58,
+            "y": 64,
+            "w": 320,
+            "h": 228.1,
+            "right": 378,
+            "bottom": 292.1,
+            "cx": 218,
+            "cy": 178.1
+          },
+          "arrow": {
+            "x": 341.1,
+            "y": 55.1,
+            "w": 19.8,
+            "h": 19.8,
+            "right": 360.9,
+            "bottom": 74.9,
+            "cx": 351,
+            "cy": 65
+          },
+          "arrowClass": "hints__arrow is-top",
+          "search": {
+            "x": 53,
+            "y": 79,
+            "w": 308,
+            "h": 30.4,
+            "right": 361,
+            "bottom": 109.4,
+            "cx": 207,
+            "cy": 94.2
+          },
+          "filterBtn": {
+            "x": 275.4,
+            "y": 365,
+            "w": 98.6,
+            "h": 36,
+            "right": 374,
+            "bottom": 401,
+            "cx": 324.7,
+            "cy": 383
+          },
+          "firstCard": {
+            "x": 16,
+            "y": 418,
+            "w": 172,
+            "h": 428.6,
+            "right": 188,
+            "bottom": 846.6,
+            "cx": 102,
+            "cy": 632.3
+          },
+          "tabbar": {
+            "x": 0,
+            "y": 788.4,
+            "w": 390,
+            "h": 55.6,
+            "right": 390,
+            "bottom": 844,
+            "cx": 195,
+            "cy": 816.2
+          },
+          "tools": {
+            "x": 328,
+            "y": 6,
+            "w": 46,
+            "h": 46,
+            "right": 374,
+            "bottom": 52,
+            "cx": 351,
+            "cy": 29
+          },
+          "sideFilters": null,
+          "hasMenuPanel": true,
+          "scrollW": 390,
+          "clientW": 390,
+          "bodyScrollW": 390
+        },
+        "geo": {
+          "spotPad": {
+            "left": -6,
+            "top": -6,
+            "right": -6,
+            "bottom": -6
+          },
+          "targetInsideSpot": true,
+          "bubbleOverTargetArea": 0,
+          "bubbleOverTargetPctOfTarget": 0.0,
+          "bubbleOverSpotArea": 0,
+          "bubbleInViewport": true,
+          "bubbleBox": {
+            "x": 58,
+            "y": 64,
+            "w": 320,
+            "h": 228.1,
+            "right": 378,
+            "bottom": 292.1,
+            "cx": 218,
+            "cy": 178.1
+          },
+          "arrowOnBubbleEdge": true,
+          "arrowCenterDxFromTargetCenter": 0,
+          "arrowTipGapToTarget": 3.1,
+          "arrowPointsAtTarget": true
+        }
+      },
+      {
+        "step": 2,
+        "shot": "/Users/rustamismagilov/Desktop/AGENTS/evidence/ux-verify-gory-knig-burger-hints/c2-02-step2-search-390x844.png",
+        "state": {
+          "url": "http://192.168.1.241:8000/mobile.html?hints=1",
+          "vw": 390,
+          "vh": 844,
+          "dpr": 2,
+          "hintsOpen": true,
+          "ariaHidden": "false",
+          "counter": "Шаг 2 из 5",
+          "title": "Поиск",
+          "text": "Ищем по автору, названию и году: каталог фильтруется сразу, как только вы начали печатать.",
+          "dotCount": 5,
+          "dotActiveIdx": 1,
+          "buttons": [
+            "Пропустить",
+            "Дальше"
+          ],
+          "nextHit": {
+            "topClass": "btn btn--sm btn--primary",
+            "isButton": true
+          },
+          "skipHit": {
+            "topClass": "btn btn--sm btn--ghost",
+            "isButton": true
+          },
+          "burger": {
+            "x": 328,
+            "y": 6,
+            "w": 46,
+            "h": 46,
+            "right": 374,
+            "bottom": 52,
+            "cx": 351,
+            "cy": 29
+          },
+          "burgerHit": {
+            "topClass": "hints__scrim",
+            "isButton": false
+          },
+          "spot": {
+            "x": 47,
+            "y": 73,
+            "w": 320,
+            "h": 42,
+            "right": 367,
+            "bottom": 115,
+            "cx": 207,
+            "cy": 94
+          },
+          "bubble": {
+            "x": 47,
+            "y": 121,
+            "w": 320,
+            "h": 228.1,
+            "right": 367,
+            "bottom": 349.1,
+            "cx": 207,
+            "cy": 235.1
+          },
+          "arrow": {
+            "x": 197.1,
+            "y": 112.1,
+            "w": 19.8,
+            "h": 19.8,
+            "right": 216.9,
+            "bottom": 131.9,
+            "cx": 207,
+            "cy": 122
+          },
+          "arrowClass": "hints__arrow is-top",
+          "search": {
+            "x": 53,
+            "y": 79,
+            "w": 308,
+            "h": 30.4,
+            "right": 361,
+            "bottom": 109.4,
+            "cx": 207,
+            "cy": 94.2
+          },
+          "filterBtn": {
+            "x": 275.4,
+            "y": 365,
+            "w": 98.6,
+            "h": 36,
+            "right": 374,
+            "bottom": 401,
+            "cx": 324.7,
+            "cy": 383
+          },
+          "firstCard": {
+            "x": 16,
+            "y": 418,
+            "w": 172,
+            "h": 428.6,
+            "right": 188,
+            "bottom": 846.6,
+            "cx": 102,
+            "cy": 632.3
+          },
+          "tabbar": {
+            "x": 0,
+            "y": 788.4,
+            "w": 390,
+            "h": 55.6,
+            "right": 390,
+            "bottom": 844,
+            "cx": 195,
+            "cy": 816.2
+          },
+          "tools": {
+            "x": 328,
+            "y": 6,
+            "w": 46,
+            "h": 46,
+            "right": 374,
+            "bottom": 52,
+            "cx": 351,
+            "cy": 29
+          },
+          "sideFilters": null,
+          "hasMenuPanel": true,
+          "scrollW": 390,
+          "clientW": 390,
+          "bodyScrollW": 390
+        },
+        "geo": {
+          "spotPad": {
+            "left": -6,
+            "top": -6,
+            "right": -6,
+            "bottom": -5.6
+          },
+          "targetInsideSpot": true,
+          "bubbleOverTargetArea": 0,
+          "bubbleOverTargetPctOfTarget": 0.0,
+          "bubbleOverSpotArea": 0,
+          "bubbleInViewport": true,
+          "bubbleBox": {
+            "x": 47,
+            "y": 121,
+            "w": 320,
+            "h": 228.1,
+            "right": 367,
+            "bottom": 349.1,
+            "cx": 207,
+            "cy": 235.1
+          },
+          "arrowOnBubbleEdge": true,
+          "arrowCenterDxFromTargetCenter": 0,
+          "arrowTipGapToTarget": 2.7,
+          "arrowPointsAtTarget": true
+        }
+      },
+      {
+        "step": 3,
+        "shot": "/Users/rustamismagilov/Desktop/AGENTS/evidence/ux-verify-gory-knig-burger-hints/c2-03-step3-filters-390x844.png",
+        "state": {
+          "url": "http://192.168.1.241:8000/mobile.html?hints=1",
+          "vw": 390,
+          "vh": 844,
+          "dpr": 2,
+          "hintsOpen": true,
+          "ariaHidden": "false",
+          "counter": "Шаг 3 из 5",
+          "title": "Фильтры",
+          "text": "Сохранность, цена, редкости и сортировка — в этой кнопке.",
+          "dotCount": 5,
+          "dotActiveIdx": 2,
+          "buttons": [
+            "Пропустить",
+            "Дальше"
+          ],
+          "nextHit": {
+            "topClass": "btn btn--sm btn--primary",
+            "isButton": true
+          },
+          "skipHit": {
+            "topClass": "btn btn--sm btn--ghost",
+            "isButton": true
+          },
+          "burger": {
+            "x": 328,
+            "y": 6,
+            "w": 46,
+            "h": 46,
+            "right": 374,
+            "bottom": 52,
+            "cx": 351,
+            "cy": 29
+          },
+          "burgerHit": {
+            "topClass": "hints__scrim",
+            "isButton": false
+          },
+          "spot": {
+            "x": 269,
+            "y": 359,
+            "w": 111,
+            "h": 48,
+            "right": 380,
+            "bottom": 407,
+            "cx": 324.5,
+            "cy": 383
+          },
+          "bubble": {
+            "x": 58,
+            "y": 413,
+            "w": 320,
+            "h": 203.8,
+            "right": 378,
+            "bottom": 616.8,
+            "cx": 218,
+            "cy": 514.9
+          },
+          "arrow": {
+            "x": 315.1,
+            "y": 404.1,
+            "w": 19.8,
+            "h": 19.8,
+            "right": 334.9,
+            "bottom": 423.9,
+            "cx": 325,
+            "cy": 414
+          },
+          "arrowClass": "hints__arrow is-top",
+          "search": {
+            "x": 53,
+            "y": 79,
+            "w": 308,
+            "h": 30.4,
+            "right": 361,
+            "bottom": 109.4,
+            "cx": 207,
+            "cy": 94.2
+          },
+          "filterBtn": {
+            "x": 275.4,
+            "y": 365,
+            "w": 98.6,
+            "h": 36,
+            "right": 374,
+            "bottom": 401,
+            "cx": 324.7,
+            "cy": 383
+          },
+          "firstCard": {
+            "x": 16,
+            "y": 418,
+            "w": 172,
+            "h": 428.6,
+            "right": 188,
+            "bottom": 846.6,
+            "cx": 102,
+            "cy": 632.3
+          },
+          "tabbar": {
+            "x": 0,
+            "y": 788.4,
+            "w": 390,
+            "h": 55.6,
+            "right": 390,
+            "bottom": 844,
+            "cx": 195,
+            "cy": 816.2
+          },
+          "tools": {
+            "x": 328,
+            "y": 6,
+            "w": 46,
+            "h": 46,
+            "right": 374,
+            "bottom": 52,
+            "cx": 351,
+            "cy": 29
+          },
+          "sideFilters": null,
+          "hasMenuPanel": true,
+          "scrollW": 390,
+          "clientW": 390,
+          "bodyScrollW": 390
+        },
+        "geo": {
+          "spotPad": {
+            "left": -6.4,
+            "top": -6,
+            "right": -6,
+            "bottom": -6
+          },
+          "targetInsideSpot": true,
+          "bubbleOverTargetArea": 0.0,
+          "bubbleOverTargetPctOfTarget": 0.0,
+          "bubbleOverSpotArea": 0,
+          "bubbleInViewport": true,
+          "bubbleBox": {
+            "x": 58,
+            "y": 413,
+            "w": 320,
+            "h": 203.8,
+            "right": 378,
+            "bottom": 616.8,
+            "cx": 218,
+            "cy": 514.9
+          },
+          "arrowOnBubbleEdge": true,
+          "arrowCenterDxFromTargetCenter": 0.3,
+          "arrowTipGapToTarget": 3.1,
+          "arrowPointsAtTarget": true
+        }
+      },
+      {
+        "step": 4,
+        "shot": "/Users/rustamismagilov/Desktop/AGENTS/evidence/ux-verify-gory-knig-burger-hints/c2-04-step4-bookcard-390x844.png",
+        "state": {
+          "url": "http://192.168.1.241:8000/mobile.html?hints=1",
+          "vw": 390,
+          "vh": 844,
+          "dpr": 2,
+          "hintsOpen": true,
+          "ariaHidden": "false",
+          "counter": "Шаг 4 из 5",
+          "title": "Карточка книги",
+          "text": "Нажмите на обложку — откроются год издания, сохранность и описание. Сердечко отложит книгу в избранное.",
+          "dotCount": 5,
+          "dotActiveIdx": 3,
+          "buttons": [
+            "Пропустить",
+            "Дальше"
+          ],
+          "nextHit": {
+            "topClass": "btn btn--sm btn--primary",
+            "isButton": true
+          },
+          "skipHit": {
+            "topClass": "btn btn--sm btn--ghost",
+            "isButton": true
+          },
+          "burger": {
+            "x": 328,
+            "y": 6,
+            "w": 46,
+            "h": 46,
+            "right": 374,
+            "bottom": 52,
+            "cx": 351,
+            "cy": 29
+          },
+          "burgerHit": {
+            "topClass": "hints__scrim",
+            "isButton": false
+          },
+          "spot": {
+            "x": 10,
+            "y": 202,
+            "w": 184,
+            "h": 441,
+            "right": 194,
+            "bottom": 643,
+            "cx": 102,
+            "cy": 422.5
+          },
+          "bubble": {
+            "x": 12,
+            "y": 12,
+            "w": 320,
+            "h": 228.1,
+            "right": 332,
+            "bottom": 240.1,
+            "cx": 172,
+            "cy": 126.1
+          },
+          "arrow": {
+            "x": 92.1,
+            "y": 229.2,
+            "w": 19.8,
+            "h": 19.8,
+            "right": 111.9,
+            "bottom": 249,
+            "cx": 102,
+            "cy": 239.1
+          },
+          "arrowClass": "hints__arrow is-bottom",
+          "search": {
+            "x": 53,
+            "y": 79,
+            "w": 308,
+            "h": 30.4,
+            "right": 361,
+            "bottom": 109.4,
+            "cx": 207,
+            "cy": 94.2
+          },
+          "filterBtn": {
+            "x": 275.4,
+            "y": 155,
+            "w": 98.6,
+            "h": 36,
+            "right": 374,
+            "bottom": 191,
+            "cx": 324.7,
+            "cy": 173
+          },
+          "firstCard": {
+            "x": 16,
+            "y": 208,
+            "w": 172,
+            "h": 428.6,
+            "right": 188,
+            "bottom": 636.6,
+            "cx": 102,
+            "cy": 422.3
+          },
+          "tabbar": {
+            "x": 0,
+            "y": 788.4,
+            "w": 390,
+            "h": 55.6,
+            "right": 390,
+            "bottom": 844,
+            "cx": 195,
+            "cy": 816.2
+          },
+          "tools": {
+            "x": 328,
+            "y": 6,
+            "w": 46,
+            "h": 46,
+            "right": 374,
+            "bottom": 52,
+            "cx": 351,
+            "cy": 29
+          },
+          "sideFilters": null,
+          "hasMenuPanel": true,
+          "scrollW": 390,
+          "clientW": 390,
+          "bodyScrollW": 390
+        },
+        "geo": {
+          "spotPad": {
+            "left": -6,
+            "top": -6,
+            "right": -6,
+            "bottom": -6.4
+          },
+          "targetInsideSpot": true,
+          "bubbleOverTargetArea": 5521.2,
+          "bubbleOverTargetPctOfTarget": 7.5,
+          "bubbleOverSpotArea": 6934.2,
+          "bubbleInViewport": true,
+          "bubbleBox": {
+            "x": 12,
+            "y": 12,
+            "w": 320,
+            "h": 228.1,
+            "right": 332,
+            "bottom": 240.1,
+            "cx": 172,
+            "cy": 126.1
+          },
+          "arrowOnBubbleEdge": true,
+          "arrowCenterDxFromTargetCenter": 0,
+          "arrowTipGapToTarget": 41,
+          "arrowPointsAtTarget": false
+        }
+      },
+      {
+        "step": 5,
+        "shot": "/Users/rustamismagilov/Desktop/AGENTS/evidence/ux-verify-gory-knig-burger-hints/c2-05-step5-tabbar-390x844.png",
+        "state": {
+          "url": "http://192.168.1.241:8000/mobile.html?hints=1",
+          "vw": 390,
+          "vh": 844,
+          "dpr": 2,
+          "hintsOpen": true,
+          "ariaHidden": "false",
+          "counter": "Шаг 5 из 5",
+          "title": "Избранное и корзина",
+          "text": "«Купить» кладёт книгу в корзину. Счётчики в нижнем меню показывают, сколько уже отложено.",
+          "dotCount": 5,
+          "dotActiveIdx": 4,
+          "buttons": [
+            "Пропустить",
+            "Понятно"
+          ],
+          "nextHit": {
+            "topClass": "btn btn--sm btn--primary",
+            "isButton": true
+          },
+          "skipHit": {
+            "topClass": "btn btn--sm btn--ghost",
+            "isButton": true
+          },
+          "burger": {
+            "x": 328,
+            "y": 6,
+            "w": 46,
+            "h": 46,
+            "right": 374,
+            "bottom": 52,
+            "cx": 351,
+            "cy": 29
+          },
+          "burgerHit": {
+            "topClass": "hints__scrim",
+            "isButton": false
+          },
+          "spot": {
+            "x": -6,
+            "y": 782,
+            "w": 402,
+            "h": 68,
+            "right": 396,
+            "bottom": 850,
+            "cx": 195,
+            "cy": 816
+          },
+          "bubble": {
+            "x": 35,
+            "y": 548,
+            "w": 320,
+            "h": 228.1,
+            "right": 355,
+            "bottom": 776.1,
+            "cx": 195,
+            "cy": 662.1
+          },
+          "arrow": {
+            "x": 185.1,
+            "y": 765.2,
+            "w": 19.8,
+            "h": 19.8,
+            "right": 204.9,
+            "bottom": 785,
+            "cx": 195,
+            "cy": 775.1
+          },
+          "arrowClass": "hints__arrow is-bottom",
+          "search": {
+            "x": 53,
+            "y": 79,
+            "w": 308,
+            "h": 30.4,
+            "right": 361,
+            "bottom": 109.4,
+            "cx": 207,
+            "cy": 94.2
+          },
+          "filterBtn": {
+            "x": 275.4,
+            "y": 155,
+            "w": 98.6,
+            "h": 36,
+            "right": 374,
+            "bottom": 191,
+            "cx": 324.7,
+            "cy": 173
+          },
+          "firstCard": {
+            "x": 16,
+            "y": 208,
+            "w": 172,
+            "h": 428.6,
+            "right": 188,
+            "bottom": 636.6,
+            "cx": 102,
+            "cy": 422.3
+          },
+          "tabbar": {
+            "x": 0,
+            "y": 788.4,
+            "w": 390,
+            "h": 55.6,
+            "right": 390,
+            "bottom": 844,
+            "cx": 195,
+            "cy": 816.2
+          },
+          "tools": {
+            "x": 328,
+            "y": 6,
+            "w": 46,
+            "h": 46,
+            "right": 374,
+            "bottom": 52,
+            "cx": 351,
+            "cy": 29
+          },
+          "sideFilters": null,
+          "hasMenuPanel": true,
+          "scrollW": 390,
+          "clientW": 390,
+          "bodyScrollW": 390
+        },
+        "geo": {
+          "spotPad": {
+            "left": -6,
+            "top": -6.4,
+            "right": -6,
+            "bottom": -6
+          },
+          "targetInsideSpot": true,
+          "bubbleOverTargetArea": 0,
+          "bubbleOverTargetPctOfTarget": 0.0,
+          "bubbleOverSpotArea": 0,
+          "bubbleInViewport": true,
+          "bubbleBox": {
+            "x": 35,
+            "y": 548,
+            "w": 320,
+            "h": 228.1,
+            "right": 355,
+            "bottom": 776.1,
+            "cx": 195,
+            "cy": 662.1
+          },
+          "arrowOnBubbleEdge": true,
+          "arrowCenterDxFromTargetCenter": 0,
+          "arrowTipGapToTarget": 3.4,
+          "arrowPointsAtTarget": true
+        }
+      }
+    ],
+    "clickError": null,
+    "afterFinalClick": {
+      "open": false,
+      "ariaHidden": "true",
+      "flag": "1"
+    }
+  },
+  "c3": {
+    "320x568": {
+      "state": {
+        "url": "http://192.168.1.241:8000/mobile.html?hints=1",
+        "vw": 320,
+        "vh": 568,
+        "dpr": 2,
+        "hintsOpen": true,
+        "ariaHidden": "false",
+        "counter": "Шаг 1 из 5",
+        "title": "Меню разделов",
+        "text": "Кнопка-бургер открывает меню на весь экран: рубрики, авторы, уценённые книги и вход.",
+        "dotCount": 5,
+        "dotActiveIdx": 0,
+        "buttons": [
+          "Пропустить",
+          "Дальше"
+        ],
+        "nextHit": {
+          "topClass": "btn btn--sm btn--primary",
+          "isButton": true
+        },
+        "skipHit": {
+          "topClass": "btn btn--sm btn--ghost",
+          "isButton": true
+        },
+        "burger": {
+          "x": 258,
+          "y": 6,
+          "w": 46,
+          "h": 46,
+          "right": 304,
+          "bottom": 52,
+          "cx": 281,
+          "cy": 29
+        },
+        "burgerHit": {
+          "topClass": "hints__spot",
+          "isButton": false
+        },
+        "spot": {
+          "x": 252,
+          "y": 0,
+          "w": 58,
+          "h": 58,
+          "right": 310,
+          "bottom": 58,
+          "cx": 281,
+          "cy": 29
+        },
+        "bubble": {
+          "x": 12,
+          "y": 64,
+          "w": 296,
+          "h": 228.1,
+          "right": 308,
+          "bottom": 292.1,
+          "cx": 160,
+          "cy": 178.1
+        },
+        "arrow": {
+          "x": 271.1,
+          "y": 55.1,
+          "w": 19.8,
+          "h": 19.8,
+          "right": 290.9,
+          "bottom": 74.9,
+          "cx": 281,
+          "cy": 65
+        },
+        "arrowClass": "hints__arrow is-top",
+        "search": {
+          "x": 53,
+          "y": 79,
+          "w": 238,
+          "h": 30.4,
+          "right": 291,
+          "bottom": 109.4,
+          "cx": 172,
+          "cy": 94.2
+        },
+        "filterBtn": {
+          "x": 205.4,
+          "y": 365,
+          "w": 98.6,
+          "h": 36,
+          "right": 304,
+          "bottom": 401,
+          "cx": 254.7,
+          "cy": 383
+        },
+        "firstCard": {
+          "x": 16,
+          "y": 418,
+          "w": 137,
+          "h": 407.1,
+          "right": 153,
+          "bottom": 825.1,
+          "cx": 84.5,
+          "cy": 621.6
+        },
+        "tabbar": {
+          "x": 0,
+          "y": 512.4,
+          "w": 320,
+          "h": 55.6,
+          "right": 320,
+          "bottom": 568,
+          "cx": 160,
+          "cy": 540.2
+        },
+        "tools": {
+          "x": 258,
+          "y": 6,
+          "w": 46,
+          "h": 46,
+          "right": 304,
+          "bottom": 52,
+          "cx": 281,
+          "cy": 29
+        },
+        "sideFilters": null,
+        "hasMenuPanel": true,
+        "scrollW": 320,
+        "clientW": 320,
+        "bodyScrollW": 320
+      },
+      "geo": {
+        "spotPad": {
+          "left": -6,
+          "top": -6,
+          "right": -6,
+          "bottom": -6
+        },
+        "targetInsideSpot": true,
+        "bubbleOverTargetArea": 0,
+        "bubbleOverTargetPctOfTarget": 0.0,
+        "bubbleOverSpotArea": 0,
+        "bubbleInViewport": true,
+        "bubbleBox": {
+          "x": 12,
+          "y": 64,
+          "w": 296,
+          "h": 228.1,
+          "right": 308,
+          "bottom": 292.1,
+          "cx": 160,
+          "cy": 178.1
+        },
+        "arrowOnBubbleEdge": true,
+        "arrowCenterDxFromTargetCenter": 0,
+        "arrowTipGapToTarget": 3.1,
+        "arrowPointsAtTarget": true
+      },
+      "shot": "/Users/rustamismagilov/Desktop/AGENTS/evidence/ux-verify-gory-knig-burger-hints/c3-320x568-step1-burger.png",
+      "advance": {
+        "clicked": true,
+        "counter": "Шаг 2 из 5",
+        "shot": "/Users/rustamismagilov/Desktop/AGENTS/evidence/ux-verify-gory-knig-burger-hints/c3-320x568-step2-after-next.png"
+      },
+      "hScroll": false
+    },
+    "360x640": {
+      "state": {
+        "url": "http://192.168.1.241:8000/mobile.html?hints=1",
+        "vw": 360,
+        "vh": 640,
+        "dpr": 2,
+        "hintsOpen": true,
+        "ariaHidden": "false",
+        "counter": "Шаг 1 из 5",
+        "title": "Меню разделов",
+        "text": "Кнопка-бургер открывает меню на весь экран: рубрики, авторы, уценённые книги и вход.",
+        "dotCount": 5,
+        "dotActiveIdx": 0,
+        "buttons": [
+          "Пропустить",
+          "Дальше"
+        ],
+        "nextHit": {
+          "topClass": "btn btn--sm btn--primary",
+          "isButton": true
+        },
+        "skipHit": {
+          "topClass": "btn btn--sm btn--ghost",
+          "isButton": true
+        },
+        "burger": {
+          "x": 298,
+          "y": 6,
+          "w": 46,
+          "h": 46,
+          "right": 344,
+          "bottom": 52,
+          "cx": 321,
+          "cy": 29
+        },
+        "burgerHit": {
+          "topClass": "hints__spot",
+          "isButton": false
+        },
+        "spot": {
+          "x": 292,
+          "y": 0,
+          "w": 58,
+          "h": 58,
+          "right": 350,
+          "bottom": 58,
+          "cx": 321,
+          "cy": 29
+        },
+        "bubble": {
+          "x": 28,
+          "y": 64,
+          "w": 320,
+          "h": 228.1,
+          "right": 348,
+          "bottom": 292.1,
+          "cx": 188,
+          "cy": 178.1
+        },
+        "arrow": {
+          "x": 311.1,
+          "y": 55.1,
+          "w": 19.8,
+          "h": 19.8,
+          "right": 330.9,
+          "bottom": 74.9,
+          "cx": 321,
+          "cy": 65
+        },
+        "arrowClass": "hints__arrow is-top",
+        "search": {
+          "x": 53,
+          "y": 79,
+          "w": 278,
+          "h": 30.4,
+          "right": 331,
+          "bottom": 109.4,
+          "cx": 192,
+          "cy": 94.2
+        },
+        "filterBtn": {
+          "x": 245.4,
+          "y": 365,
+          "w": 98.6,
+          "h": 36,
+          "right": 344,
+          "bottom": 401,
+          "cx": 294.7,
+          "cy": 383
+        },
+        "firstCard": {
+          "x": 16,
+          "y": 418,
+          "w": 157,
+          "h": 407.1,
+          "right": 173,
+          "bottom": 825.1,
+          "cx": 94.5,
+          "cy": 621.6
+        },
+        "tabbar": {
+          "x": 0,
+          "y": 584.4,
+          "w": 360,
+          "h": 55.6,
+          "right": 360,
+          "bottom": 640,
+          "cx": 180,
+          "cy": 612.2
+        },
+        "tools": {
+          "x": 298,
+          "y": 6,
+          "w": 46,
+          "h": 46,
+          "right": 344,
+          "bottom": 52,
+          "cx": 321,
+          "cy": 29
+        },
+        "sideFilters": null,
+        "hasMenuPanel": true,
+        "scrollW": 360,
+        "clientW": 360,
+        "bodyScrollW": 360
+      },
+      "geo": {
+        "spotPad": {
+          "left": -6,
+          "top": -6,
+          "right": -6,
+          "bottom": -6
+        },
+        "targetInsideSpot": true,
+        "bubbleOverTargetArea": 0,
+        "bubbleOverTargetPctOfTarget": 0.0,
+        "bubbleOverSpotArea": 0,
+        "bubbleInViewport": true,
+        "bubbleBox": {
+          "x": 28,
+          "y": 64,
+          "w": 320,
+          "h": 228.1,
+          "right": 348,
+          "bottom": 292.1,
+          "cx": 188,
+          "cy": 178.1
+        },
+        "arrowOnBubbleEdge": true,
+        "arrowCenterDxFromTargetCenter": 0,
+        "arrowTipGapToTarget": 3.1,
+        "arrowPointsAtTarget": true
+      },
+      "shot": "/Users/rustamismagilov/Desktop/AGENTS/evidence/ux-verify-gory-knig-burger-hints/c3-360x640-step1-burger.png",
+      "advance": {
+        "clicked": true,
+        "counter": "Шаг 2 из 5",
+        "shot": "/Users/rustamismagilov/Desktop/AGENTS/evidence/ux-verify-gory-knig-burger-hints/c3-360x640-step2-after-next.png"
+      },
+      "hScroll": false
+    }
+  },
+  "c4": {
+    "state": {
+      "url": "http://192.168.1.241:8000/desktop.html?hints=1",
+      "vw": 1280,
+      "vh": 800,
+      "dpr": 1,
+      "hintsOpen": true,
+      "ariaHidden": "false",
+      "counter": "Шаг 1 из 4",
+      "title": "Карточка книги",
+      "text": "Нажмите на обложку — откроются год издания, сохранность и описание. Сердечко отложит книгу в избранное.",
+      "dotCount": 4,
+      "dotActiveIdx": 0,
+      "buttons": [
+        "Пропустить",
+        "Дальше"
+      ],
+      "nextHit": {
+        "topClass": "btn btn--sm btn--primary",
+        "isButton": true
+      },
+      "skipHit": {
+        "topClass": "btn btn--sm btn--ghost",
+        "isButton": true
+      },
+      "burger": null,
+      "burgerHit": null,
+      "spot": {
+        "x": 358,
+        "y": 148,
+        "w": 263,
+        "h": 504,
+        "right": 621,
+        "bottom": 652,
+        "cx": 489.5,
+        "cy": 400
+      },
+      "bubble": {
+        "x": 330,
+        "y": 12,
+        "w": 320,
+        "h": 219.1,
+        "right": 650,
+        "bottom": 231.1,
+        "cx": 490,
+        "cy": 121.6
+      },
+      "arrow": {
+        "x": 480.1,
+        "y": 220.2,
+        "w": 19.8,
+        "h": 19.8,
+        "right": 499.9,
+        "bottom": 240,
+        "cx": 490,
+        "cy": 230.1
+      },
+      "arrowClass": "hints__arrow is-bottom",
+      "search": {
+        "x": 902,
+        "y": 24.1,
+        "w": 178,
+        "h": 24.8,
+        "right": 1080,
+        "bottom": 48.9,
+        "cx": 991,
+        "cy": 36.5
+      },
+      "filterBtn": null,
+      "firstCard": {
+        "x": 364,
+        "y": 155.8,
+        "w": 251.3,
+        "h": 492.5,
+        "right": 615.3,
+        "bottom": 648.3,
+        "cx": 489.7,
+        "cy": 402
+      },
+      "tabbar": null,
+      "tools": {
+        "x": 876,
+        "y": 17.1,
+        "w": 302,
+        "h": 39.8,
+        "right": 1178,
+        "bottom": 56.9,
+        "cx": 1027,
+        "cy": 37
+      },
+      "sideFilters": {
+        "x": 102,
+        "y": 96,
+        "w": 210,
+        "h": 604,
+        "right": 312,
+        "bottom": 700,
+        "cx": 207,
+        "cy": 398
+      },
+      "hasMenuPanel": false,
+      "scrollW": 1280,
+      "clientW": 1280,
+      "bodyScrollW": 1280
+    },
+    "geo": {
+      "spotPad": {
+        "left": -6,
+        "top": -7.8,
+        "right": -5.7,
+        "bottom": -3.7
+      },
+      "targetInsideSpot": true,
+      "bubbleOverTargetArea": 18922.9,
+      "bubbleOverTargetPctOfTarget": 15.3,
+      "bubbleOverSpotArea": 21855.3,
+      "bubbleInViewport": true,
+      "bubbleBox": {
+        "x": 330,
+        "y": 12,
+        "w": 320,
+        "h": 219.1,
+        "right": 650,
+        "bottom": 231.1,
+        "cx": 490,
+        "cy": 121.6
+      },
+      "arrowOnBubbleEdge": true,
+      "arrowCenterDxFromTargetCenter": 0.3,
+      "arrowTipGapToTarget": 84.2,
+      "arrowPointsAtTarget": false
+    },
+    "shot": "/Users/rustamismagilov/Desktop/AGENTS/evidence/ux-verify-gory-knig-burger-hints/c4-01-desktop-step1-1280x800.png"
+  },
+  "shots": {
+    "c1-01-mobile-step1-burger-390x844.png": "/Users/rustamismagilov/Desktop/AGENTS/evidence/ux-verify-gory-knig-burger-hints/c1-01-mobile-step1-burger-390x844.png",
+    "c2-01-step1-burger-390x844.png": "/Users/rustamismagilov/Desktop/AGENTS/evidence/ux-verify-gory-knig-burger-hints/c2-01-step1-burger-390x844.png",
+    "c2-02-step2-search-390x844.png": "/Users/rustamismagilov/Desktop/AGENTS/evidence/ux-verify-gory-knig-burger-hints/c2-02-step2-search-390x844.png",
+    "c2-03-step3-filters-390x844.png": "/Users/rustamismagilov/Desktop/AGENTS/evidence/ux-verify-gory-knig-burger-hints/c2-03-step3-filters-390x844.png",
+    "c2-04-step4-bookcard-390x844.png": "/Users/rustamismagilov/Desktop/AGENTS/evidence/ux-verify-gory-knig-burger-hints/c2-04-step4-bookcard-390x844.png",
+    "c2-05-step5-tabbar-390x844.png": "/Users/rustamismagilov/Desktop/AGENTS/evidence/ux-verify-gory-knig-burger-hints/c2-05-step5-tabbar-390x844.png",
+    "c3-320x568-step1-burger.png": "/Users/rustamismagilov/Desktop/AGENTS/evidence/ux-verify-gory-knig-burger-hints/c3-320x568-step1-burger.png",
+    "c3-320x568-step2-after-next.png": "/Users/rustamismagilov/Desktop/AGENTS/evidence/ux-verify-gory-knig-burger-hints/c3-320x568-step2-after-next.png",
+    "c3-360x640-step1-burger.png": "/Users/rustamismagilov/Desktop/AGENTS/evidence/ux-verify-gory-knig-burger-hints/c3-360x640-step1-burger.png",
+    "c3-360x640-step2-after-next.png": "/Users/rustamismagilov/Desktop/AGENTS/evidence/ux-verify-gory-knig-burger-hints/c3-360x640-step2-after-next.png",
+    "c4-01-desktop-step1-1280x800.png": "/Users/rustamismagilov/Desktop/AGENTS/evidence/ux-verify-gory-knig-burger-hints/c4-01-desktop-step1-1280x800.png"
+  }
+}

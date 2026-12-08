@@ -1,0 +1,59 @@
+{
+  "environment": {
+    "server": "http://192.168.1.241:8000 (HTTP 200)",
+    "browser": "Chromium via Playwright (Python), headless",
+    "contexts": "each check used a fresh browser context (clean localStorage) + ?hints=1",
+    "mobile": "390x844 / 320x568 / 360x640, is_mobile=true, device_scale_factor=2, has_touch",
+    "desktop": "1280x800, device_scale_factor=1"
+  },
+  "checks": [
+    {
+      "id": "mobile-burger-bubble",
+      "status": "passed",
+      "evidence": "c1-01-mobile-step1-burger-390x844.png",
+      "key_numbers": {
+        "counter": "Шаг 1 из 5", "title": "Меню разделов", "dots": 5, "activeDot": 0,
+        "burger": "x328 y6 w46 h46 (right374 bottom52)",
+        "spot": "x322 y0 w58 h58 (pad 6px on all sides)",
+        "bubble": "x58 y64 w320 h228.1 (right378 bottom292.1) — fully inside 390x844",
+        "bubble_x_burger_overlap": 0,
+        "arrow": "cx351 == burger cx351, is-top, tip 3.1px below burger bottom",
+        "hint_buttons_hit_test": "Дальше/Пропустить — topmost element is the button"
+      },
+      "note": "Тап по самому бургеру во время подсказки перехватывает .hints__spot (modal-подсветка), меню не открывается; после закрытия подсказки бургер открывает .drawer--menu. Шаг 5 → «Понятно» закрывает и ставит gory-knig:hints:v1=1."
+    },
+    {
+      "id": "mobile-steps-order",
+      "status": "passed",
+      "evidence": ["c2-01-step1-burger-390x844.png", "c2-02-step2-search-390x844.png", "c2-03-step3-filters-390x844.png", "c2-04-step4-bookcard-390x844.png", "c2-05-step5-tabbar-390x844.png"],
+      "key_numbers": {
+        "step2": "Шаг 2 из 5, «Поиск», spot x47 y73 w320 h42 == [data-search] ±6",
+        "step3": "Шаг 3 из 5, «Фильтры», spot x269 y359 w111 h48 == [data-filter-button] ±6",
+        "step4": "Шаг 4 из 5, «Карточка книги», spot x10 y202 w184 h441 == первый .book-card ±6",
+        "step5": "Шаг 5 из 5, «Избранное и корзина», кнопка «Понятно», spot вокруг .tabbar",
+        "dots_active_sequence": [0,1,2,3,4]
+      },
+      "note": "На шаге 4 облачко частично накрывает верх первой карточки (7.5% площади) — в критериях не оговорено, но видно на скриншоте."
+    },
+    {
+      "id": "mobile-narrow-burger",
+      "status": "passed",
+      "evidence": ["c3-320x568-step1-burger.png", "c3-320x568-step2-after-next.png", "c3-360x640-step1-burger.png", "c3-360x640-step2-after-next.png"],
+      "key_numbers": {
+        "320x568": "bubble x12 y64 w296 h228.1 → right308 bottom292.1, внутри кадра; scrollW=clientW=320 (нет гор. прокрутки); «Дальше» → Шаг 2 из 5",
+        "360x640": "bubble x28 y64 w320 h228.1 → right348 bottom292.1, внутри кадра; scrollW=clientW=360; «Дальше» → Шаг 2 из 5",
+        "arrow": "в обоих контекстах cx стрелки == cx бургера, is-top"
+      }
+    },
+    {
+      "id": "desktop-four-steps",
+      "status": "passed",
+      "evidence": "c4-01-desktop-step1-1280x800.png",
+      "key_numbers": {
+        "counter": "Шаг 1 из 4", "title": "Карточка книги", "dots": 4, "activeDot": 0,
+        "hasMenuPanel": false, "burger_in_header": false,
+        "spot": "x358 y148 w263 h504 == первый .book-card (x364 y155.8 w251.3 h492.5) ±6"
+      }
+    }
+  ]
+}

@@ -14,8 +14,8 @@ stack:
   # package.json в репозитории нет: сборка и тесты на встроенных средствах Node.
   build: "scripts/build-site.js (сборка статического сайта)"
   content: "src/pages + src/partials"
-  # Источник: 70 тестов (в работе «подсказки», см. gotchas). Копия в ready: 72 теста.
-  tests: "node --test — источник 70, копия в ready 72 (build 6, index 2, pages 20, shop.catalog 11, shop.cart 10, shop.menu 8, api 10, shop.api 5)"
+  # Источник: 74 теста (с «подсказками»), из них shop.hints 13. Копия в ready: 72 теста.
+  tests: "node --test — источник 74 (build 6, index 2, pages 24, shop.catalog 11, shop.cart 10, shop.hints 13, shop.menu 8); копия в ready 72 (build 6, index 2, pages 20, shop.catalog 11, shop.cart 10, shop.menu 8, api 10, shop.api 5)"
 db: "нет — сайт статический; в ready каталог приходит из PostgreSQL через /api/"
 deploy: "через проект ready: собранный knigi/dist отдаёт Django (локально) или nginx (прод); ветка knigi, миграция 0097"
 main_branch: main
