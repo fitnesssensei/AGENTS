@@ -12,7 +12,7 @@
 
 ```
 ozon.md                 состояние и история плана (шпаргалка от 19.11.2026)
-books.json              сводный каталог (~3 МБ) в корне
+books.json              сводный каталог (~5,5 МБ, 20 полей) в корне
 knig-gora/
   prototype/            скрипты сбора и обработки (Python + Playwright)
   tests/                unittest: build_books_json, refill_cards, repair, shop_config
