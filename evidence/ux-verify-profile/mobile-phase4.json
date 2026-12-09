@@ -1,0 +1,45 @@
+{
+  "open_ok": "false",
+  "profile_after_close": {
+    "ariaHidden": "true",
+    "cls": "drawer",
+    "top": 852,
+    "visibility": "hidden",
+    "overlayHidden": "overlay",
+    "bodyOverflow": "visible"
+  },
+  "burger_count": 1,
+  "menu_state": {
+    "ariaHidden": "false",
+    "zIndex": "76",
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 844,
+    "cls": "drawer drawer--menu is-open"
+  },
+  "menu_login_item": [
+    {
+      "text": "ВХОД",
+      "y": 358,
+      "bottom": 413,
+      "hit": "BUTTON|ВХОД",
+      "hitIsSelf": true
+    }
+  ],
+  "after_menu_login": {
+    "profileAriaHidden": "false",
+    "profileTop": 0,
+    "profileH": 844,
+    "title": "Вход и регистрация",
+    "menuAriaHidden": "true",
+    "loginForm": true,
+    "activeTab": "Вход"
+  },
+  "final": {
+    "profileAriaHidden": "true",
+    "menuAriaHidden": "true",
+    "catalogVisible": true
+  },
+  "errors": []
+}

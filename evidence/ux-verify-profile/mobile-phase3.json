@@ -1,0 +1,77 @@
+{
+  "invalid": [
+    {
+      "name": "email",
+      "invalidClass": true,
+      "inputBorderColor": "rgb(179, 38, 30)",
+      "borderWidth": "1px",
+      "labelColor": "rgb(179, 38, 30)"
+    },
+    {
+      "name": "password",
+      "invalidClass": true,
+      "inputBorderColor": "rgb(179, 38, 30)",
+      "borderWidth": "1px",
+      "labelColor": "rgb(179, 38, 30)"
+    }
+  ],
+  "toast": [
+    {
+      "cls": "toast-stack",
+      "text": "Проверьте email и пароль"
+    },
+    {
+      "cls": "toast",
+      "text": "Проверьте email и пароль"
+    }
+  ],
+  "focus_after_invalid": "email",
+  "welcome_text": "Здравствуйте\n\nВы вошли как reader@example.ru. Избранное и корзина хранятся в этом браузере и никуда не отправляются.\n\nПерейти в каталог\nВыйти",
+  "welcome_btn_rects": [
+    {
+      "text": "Перейти в каталог",
+      "y": 229,
+      "bottom": 269,
+      "hit": "BUTTON",
+      "hitIsSelf": true
+    },
+    {
+      "text": "Выйти",
+      "y": 279,
+      "bottom": 318,
+      "hit": "BUTTON",
+      "hitIsSelf": true
+    }
+  ],
+  "ls_login": "{\"name\":\"\",\"email\":\"reader@example.ru\"}",
+  "toast_after_login": [
+    "Проверьте email и пароль\nВы вошли как reader@example.ru",
+    "Проверьте email и пароль",
+    "Вы вошли как reader@example.ru"
+  ],
+  "after_logout_ls": null,
+  "after_logout_form": {
+    "loginForm": true,
+    "activeTab": "Вход"
+  },
+  "reg_welcome_text": "Здравствуйте, Анна\n\nВы вошли как anna@mail.ru. Избранное и корзина хранятся в этом браузере и никуда не отправляются.\n\nПерейти в каталог\nВыйти",
+  "ls_after_register": "{\"name\":\"Анна\",\"email\":\"anna@mail.ru\"}",
+  "ls_pw_leak": false,
+  "ls_after_logout2": null,
+  "ls_keys_after_logout2": [
+    "gory-knig:hints:v1"
+  ],
+  "form_back_after_logout2": {
+    "loginForm": true,
+    "welcome": false,
+    "activeTab": "Вход"
+  },
+  "profile_after_close": {
+    "ariaHidden": "true",
+    "cls": "drawer",
+    "left": 0,
+    "w": 390
+  },
+  "storage_state": "{\"gory-knig:hints:v1\":\"1\"}",
+  "errors": []
+}

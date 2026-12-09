@@ -1,0 +1,115 @@
+{
+  "hints_open": "hints is-open",
+  "hints_after_skip": "hints",
+  "tabbar_visible": true,
+  "tabbar_rect": {
+    "x": 293,
+    "y": 789,
+    "w": 98,
+    "h": 55,
+    "top": 789,
+    "bottom": 844,
+    "count": 1,
+    "zIndex": "auto",
+    "position": "relative",
+    "inViewport": true,
+    "hitTag": "svg",
+    "hitText": "",
+    "hitIsSelf": true
+  },
+  "profile_panel": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 844,
+    "top": 0,
+    "bottom": 844,
+    "count": 1,
+    "zIndex": "70",
+    "position": "fixed",
+    "inViewport": true,
+    "hitTag": "DIV",
+    "hitText": "Вход\nРегистрация\nEmail\nПароль\nВойти\nЗабы",
+    "hitIsSelf": true
+  },
+  "profile_panel_aria": "false",
+  "panel_title": "Вход и регистрация",
+  "tabs": [
+    {
+      "text": "Вход",
+      "active": true,
+      "sel": "true"
+    },
+    {
+      "text": "Регистрация",
+      "active": false,
+      "sel": "false"
+    }
+  ],
+  "login_fields": [
+    {
+      "name": "email",
+      "type": "email",
+      "placeholder": "anna@mail.ru"
+    },
+    {
+      "name": "password",
+      "type": "password",
+      "placeholder": "Не меньше 6 символов"
+    }
+  ],
+  "login_button": {
+    "x": 16,
+    "y": 301,
+    "w": 358,
+    "h": 40,
+    "top": 301,
+    "bottom": 341,
+    "count": 1,
+    "zIndex": "auto",
+    "position": "static",
+    "inViewport": true,
+    "hitTag": "BUTTON",
+    "hitText": "Войти",
+    "hitIsSelf": true
+  },
+  "login_email_field": {
+    "x": 16,
+    "y": 142,
+    "w": 358,
+    "h": 67,
+    "top": 142,
+    "bottom": 208,
+    "count": 2,
+    "zIndex": "auto",
+    "position": "static",
+    "inViewport": true,
+    "hitTag": "INPUT",
+    "hitText": "",
+    "hitIsSelf": true
+  },
+  "forgot_visible": true,
+  "forgot_text": "Забыли пароль?",
+  "tabbar_during_panel": {
+    "x": 0,
+    "y": 788,
+    "w": 390,
+    "h": 56,
+    "top": 788,
+    "bottom": 844,
+    "count": 1,
+    "zIndex": "75",
+    "position": "fixed",
+    "inViewport": true,
+    "hitTag": "BUTTON",
+    "hitText": "Корзина",
+    "hitIsSelf": true
+  },
+  "note_text": "Сайт демонстрационный: пароль никуда не отправляется и не сохраняется. Избранное и корзина остаются в этом браузере.",
+  "viewport": {
+    "w": 390,
+    "h": 844,
+    "dpr": 2
+  },
+  "page_errors": []
+}

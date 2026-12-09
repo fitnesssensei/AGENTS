@@ -1,0 +1,22 @@
+{
+  "viewport": {
+    "w": 1280,
+    "h": 800,
+    "dpr": 1
+  },
+  "hints_open": "hints is-open",
+  "hints_after_skip": "hints",
+  "profile_panel_exists": 0,
+  "profile_tabbar_btn_exists": 0,
+  "tabbar_exists": 0,
+  "profile_label_anywhere": [],
+  "page_health": {
+    "cards": 14,
+    "catalog": true,
+    "header": true,
+    "booksRendered": 14,
+    "cartBtn": true
+  },
+  "cart_badge": "1",
+  "errors": []
+}

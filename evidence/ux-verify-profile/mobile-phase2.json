@@ -1,0 +1,65 @@
+{
+  "reg_fields": [
+    {
+      "label": "Как вас зовут",
+      "name": "name",
+      "type": "text",
+      "vis": true
+    },
+    {
+      "label": "Email",
+      "name": "email",
+      "type": "email",
+      "vis": true
+    },
+    {
+      "label": "Телефон",
+      "name": "phone",
+      "type": "tel",
+      "vis": true
+    },
+    {
+      "label": "Пароль",
+      "name": "password",
+      "type": "password",
+      "vis": true
+    }
+  ],
+  "reg_checkbox": {
+    "vis": true,
+    "checked": false,
+    "label": "Согласен с условиями обработки персональных данных",
+    "rectY": 477
+  },
+  "reg_submit_text": "Создать аккаунт",
+  "reg_submit_rect": {
+    "x": 16,
+    "y": 522,
+    "w": 358,
+    "h": 40,
+    "top": 522,
+    "bottom": 562,
+    "inViewport": true,
+    "hitTag": "BUTTON",
+    "hitText": "Создать аккаунт",
+    "hitIsSelf": true
+  },
+  "tabbar_rect_after_scroll": {
+    "x": 0,
+    "y": 788,
+    "w": 390,
+    "h": 56,
+    "top": 788,
+    "bottom": 844,
+    "inViewport": true,
+    "hitTag": "BUTTON",
+    "hitText": "Корзина",
+    "hitIsSelf": true
+  },
+  "reg_body_scroll": {
+    "scrollTop": 0,
+    "scrollHeight": 781,
+    "clientHeight": 781
+  },
+  "errors": []
+}
