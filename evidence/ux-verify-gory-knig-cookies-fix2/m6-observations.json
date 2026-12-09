@@ -1,0 +1,280 @@
+{
+  "check": "m6-portrait-regression",
+  "hints": {
+    "before": {
+      "hintsFound": true,
+      "hintsBox": {
+        "w": 390,
+        "h": 844,
+        "vis": "visible",
+        "disp": "block"
+      },
+      "skipExists": true,
+      "skipText": "Пропустить",
+      "bannerVis": "visible",
+      "ls": []
+    },
+    "skipAction": "clicked [data-hints-skip]",
+    "after": {
+      "hintsAfter": {
+        "w": 0,
+        "h": 0,
+        "vis": "visible",
+        "disp": "none",
+        "cls": "hints",
+        "ariaHidden": "true"
+      },
+      "bannerAfter": {
+        "vis": "visible",
+        "cls": "cookies is-open",
+        "ariaHidden": "false"
+      },
+      "ls": [
+        "gory-knig:hints:v1"
+      ]
+    }
+  },
+  "atTop": {
+    "viewport": {
+      "w": 390,
+      "h": 844,
+      "dpr": 2
+    },
+    "bannerRect": {
+      "top": 625.1,
+      "bottom": 782,
+      "left": 0,
+      "right": 390,
+      "width": 390,
+      "height": 156.9
+    },
+    "bannerPadding": "10px 0px 12px",
+    "bannerPaddingTop": "10px",
+    "bannerPaddingBottom": "12px",
+    "bannerZ": "58",
+    "bannerVisibility": "visible",
+    "bannerClass": "cookies is-open",
+    "bannerSharePct": 18.6,
+    "textFontSize": "12px",
+    "textLineHeight": "18.6px",
+    "textRect": {
+      "top": 636.1,
+      "bottom": 714,
+      "left": 16,
+      "right": 374,
+      "width": 358,
+      "height": 77.9
+    },
+    "titleFontSize": "13px",
+    "accept": {
+      "rect": {
+        "top": 726,
+        "bottom": 770,
+        "left": 16,
+        "right": 191,
+        "width": 175,
+        "height": 44
+      },
+      "text": "Принять",
+      "pointerEvents": "auto"
+    },
+    "more": {
+      "rect": {
+        "top": 726,
+        "bottom": 770,
+        "left": 199,
+        "right": 374,
+        "width": 175,
+        "height": 44
+      },
+      "text": "Подробнее"
+    },
+    "acceptHit": {
+      "tag": "BUTTON",
+      "cls": "btn btn--sm btn--primary",
+      "inAccept": true,
+      "inMore": false
+    },
+    "moreHit": {
+      "tag": "BUTTON",
+      "cls": "btn btn--sm btn--ghost",
+      "inAccept": false,
+      "inMore": true
+    },
+    "buttonsFullyVisible": true,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "horizontalOverflow": 0,
+    "bodyScrollWidth": 390,
+    "bodyPaddingBottom": "231px",
+    "bodyClass": "is-cookies-open",
+    "cookiesVar": "157px",
+    "mqMaxHeight480": false,
+    "mqLandscape": false,
+    "tabbar": {
+      "top": 788.4,
+      "bottom": 844,
+      "left": 0,
+      "right": 390,
+      "width": 390,
+      "height": 55.6
+    },
+    "innerHeight": 844
+  },
+  "scrollBottom": {
+    "y": 3617,
+    "max": 3617
+  },
+  "atBottom": {
+    "scrollY": 3617,
+    "maxScroll": 3617,
+    "footer": {
+      "top": 390.4,
+      "bottom": 612.8,
+      "left": 0,
+      "right": 390,
+      "width": 390,
+      "height": 222.4
+    },
+    "banner": {
+      "top": 625.1,
+      "bottom": 782,
+      "left": 0,
+      "right": 390,
+      "width": 390,
+      "height": 156.9
+    },
+    "accept": {
+      "top": 726,
+      "bottom": 770,
+      "left": 16,
+      "right": 191,
+      "width": 175,
+      "height": 44
+    },
+    "more": {
+      "top": 726,
+      "bottom": 770,
+      "left": 199,
+      "right": 374,
+      "width": 175,
+      "height": 44
+    },
+    "tabbar": {
+      "top": 788.4,
+      "bottom": 844,
+      "left": 0,
+      "right": 390,
+      "width": 390,
+      "height": 55.6
+    },
+    "footerVisibleAboveBanner": 12.3,
+    "bannerAboveTabbar": 6.4,
+    "bodyPaddingBottom": "231px",
+    "cookiesVar": "",
+    "acceptCssHeight": "44px",
+    "moreCssHeight": "44px",
+    "acceptHitInside": true,
+    "horizontalOverflow": 0,
+    "footerInnerTail": " | © 2026 ГОРЫ-КНИГ · демонстрационный проект"
+  },
+  "afterAccept": {
+    "bannerVis": "hidden",
+    "bannerClass": "cookies",
+    "ariaHidden": "true",
+    "bodyPaddingBottom": "62px",
+    "bodyClass": "",
+    "ls": [
+      "gory-knig:cookies:v1",
+      "gory-knig:hints:v1"
+    ]
+  },
+  "cartHitTest": {
+    "items": [
+      {
+        "label": "Главная",
+        "rect": {
+          "top": 789.4,
+          "bottom": 844,
+          "left": 0,
+          "right": 97.5,
+          "width": 97.5,
+          "height": 54.6
+        }
+      },
+      {
+        "label": "Избранные",
+        "rect": {
+          "top": 789.4,
+          "bottom": 844,
+          "left": 97.5,
+          "right": 195,
+          "width": 97.5,
+          "height": 54.6
+        }
+      },
+      {
+        "label": "Корзина",
+        "rect": {
+          "top": 789.4,
+          "bottom": 844,
+          "left": 195,
+          "right": 292.5,
+          "width": 97.5,
+          "height": 54.6
+        }
+      },
+      {
+        "label": "Профиль",
+        "rect": {
+          "top": 789.4,
+          "bottom": 844,
+          "left": 292.5,
+          "right": 390,
+          "width": 97.5,
+          "height": 54.6
+        }
+      }
+    ],
+    "cart": {
+      "top": 789.4,
+      "bottom": 844,
+      "left": 195,
+      "right": 292.5,
+      "width": 97.5,
+      "height": 54.6
+    },
+    "cartHit": {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "insideCart": true,
+      "insideTabbar": true
+    },
+    "bannerRect": {
+      "top": 625.1,
+      "bottom": 782,
+      "left": 0,
+      "right": 390,
+      "width": 390,
+      "height": 156.9
+    },
+    "tabbarZ": "75",
+    "bannerZ": "58"
+  },
+  "cartClick": {
+    "openPanels": [
+      "drawer is-open"
+    ],
+    "tabbarVis": "visible",
+    "tabbarRect": {
+      "top": 788.4,
+      "bottom": 844
+    },
+    "bodyClass": "is-cookies-open is-locked"
+  },
+  "screenshots": [
+    "/Users/rustamismagilov/Desktop/AGENTS/evidence/ux-verify-gory-knig-cookies-fix2/m6-01-390x844-portrait-first-screen.png",
+    "/Users/rustamismagilov/Desktop/AGENTS/evidence/ux-verify-gory-knig-cookies-fix2/m6-03-390x844-scrolled-bottom.png"
+  ],
+  "pageErrors": []
+}

@@ -1,0 +1,48 @@
+{
+  "hints": {
+    "before": {
+      "hintsFound": true,
+      "hintsBox": {
+        "w": 812,
+        "h": 375,
+        "vis": "visible",
+        "disp": "block"
+      },
+      "skipExists": true,
+      "skipText": "Пропустить",
+      "bannerVis": "visible",
+      "ls": []
+    },
+    "skipAction": "clicked [data-hints-skip]",
+    "after": {
+      "hintsAfter": {
+        "w": 0,
+        "h": 0,
+        "vis": "visible",
+        "disp": "none",
+        "cls": "hints",
+        "ariaHidden": "true"
+      },
+      "bannerAfter": {
+        "vis": "visible",
+        "cls": "cookies is-open",
+        "ariaHidden": "false"
+      },
+      "ls": [
+        "gory-knig:hints:v1"
+      ]
+    }
+  },
+  "afterAccept": {
+    "bannerVis": "hidden",
+    "bannerClass": "cookies",
+    "ariaHidden": "true",
+    "bodyPaddingBottom": "62px",
+    "bodyClass": "",
+    "ls": [
+      "gory-knig:cookies:v1",
+      "gory-knig:hints:v1"
+    ],
+    "horizontalOverflow": 0
+  }
+}

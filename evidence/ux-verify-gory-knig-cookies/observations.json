@@ -1,0 +1,13 @@
+{
+  "environment": "Playwright/Chromium 148.0.7778.96 (headless), http://192.168.1.241:8000/mobile.html @390x844 (iPhone 12 preset, DPR2) и /desktop.html @1280x800; каждый сценарий — новый изолированный контекст браузера (пустой localStorage)",
+  "measurements": {
+    "m1": "banner rect top=625.1 bottom=782.0, height=156.9, left=0 right=390, z-index=58, class='cookies is-open', aria-hidden=false; tabbar top=788.4 bottom=844 (height 55.6), z-index=75; elementFromPoint в центре каждой из 4 кнопок бара -> внутри .tabbar__item (т.е. бар не перекрыт)",
+    "m2": "drawer[cart] top=0 bottom=844 z=70 aria-hidden=false; overlay z=60; elementFromPoint в зоне плашки -> .drawer__body (плашка накрыта шторкой); кнопка 'Корзина' бара остаётся hit-testable (z=75 выше шторки); после крестика cart aria-hidden=true, плашка is-open, rect 625.1..782.0; профиль аналогично; после закрытия профиля плашка и бар на прежних местах",
+    "m3": "после 'Принять': класс 'cookies', aria-hidden=true, visibility=hidden, transform translateY(160px) (уехала вниз), toast 'Хорошо, плашку больше не показываем' (виден, y=725..768); localStorage: gory-knig:cookies:v1=1 (и gory-knig:hints:v1=1 от 'Пропустить'); после reload плашка hidden, tabbar 788.4..844, корзина из бара открывается",
+    "m4": "модалка .modal.is-open aria-hidden=false, заголовок 'Куки и память браузера', строки: Корзина gory-knig:cart:v1 / Избранное gory-knig:favs:v1 / Вход gory-knig:user:v1 — имя и почта, пароль не хранится / Подсказки gory-knig:hints:v1 — что окно уже показали / Согласие gory-knig:cookies:v1 — что плашку закрыли; Escape -> modal aria-hidden=true, visibility=hidden; плашка остаётся is-open, localStorage без gory-knig:cookies:v1",
+    "d1": "banner fixed left=0 right=0 top=710.1 bottom=800 width=1280 height=89.9 z=58; текст x=102..970, кнопки в одну строку: 'Принять' 994.2..1073.8, 'Подробнее' 1081.8..1178 (top/bottom одинаковые 739.4..771.8); footer 242.2px высотой, без горизонтального переполнения (scrollWidth=clientWidth=1280), структура колонок такая же, как после закрытия плашки (d05) — часть подвала временно перекрыта фиксированной плашкой, вёрстка не разъехалась",
+    "d2": "после 'Принять' плашка hidden (top=801.8 ниже вьюпорта), тост; после reload плашка остаётся hidden, gory-knig:cookies:v1=1"
+  },
+  "nuance_m2": "Буквальная формулировка пункта m2 «шторка накрывает плашку и бар сверху» выполняется только для плашки: шторка (z=70) полностью перекрывает плашку (z=58), но нижнее меню (z=75) остаётся видимым и рабочим поверх шторки — это соответствует требованию ТЗ «бар остаётся видимым и рабочим».",
+  "technique": "Playwright (python) + headless Chromium; скриншоты viewport; проверка наложений через getBoundingClientRect / elementFromPoint / z-index"
+}

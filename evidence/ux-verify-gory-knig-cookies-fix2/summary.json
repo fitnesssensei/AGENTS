@@ -1,0 +1,42 @@
+{
+  "task": "ux-verify-gory-knig-cookies-fix2",
+  "subtitle": "Playwright (Python) + headless Chromium 1223, http://192.168.1.241:8000/mobile.html; каждый сценарий — новый изолированный контекст (пустой localStorage), DPR 2, is_mobile/has_touch; окно подсказок закрывалось кнопкой «Пропустить» (data-hints-skip)",
+  "environment": {
+    "server": "http://192.168.1.241:8000/mobile.html — HTTP 200, 483 770 байт, CSS инлайнен (data-inlined: fonts.css, base.css, mobile.css), внешние /assets/css/*.css отдают 404",
+    "browser": "Chromium (Playwright chromium headless_shell-1223), headless",
+    "viewports": "812x375 (ландшафт) и 390x844 (портрет)",
+    "clean_contexts": "5 контекстов: l1 (ландшафт), l1b (ландшафт, клик «Принять»), l1 — эталонный портрет для сравнения, m6-замеры, m6-клик по «Корзине»; в каждом localStorage был пуст до первого входа",
+    "css_source_of_fix": "в отданном mobile.css компактный блок @media (max-height: 480px) стоит в конце файла (после .cookies__text{font-size:12px}) и перекрывает базу: .cookies{padding:8px 0} .cookies__text{font-size:11.5px;line-height:1.45} .cookies__title{font-size:12px}"
+  },
+  "checks": [
+    {
+      "id": "l1-landscape-compact",
+      "status": "passed",
+      "observed": "812x375, max-height:480px совпал. getComputedStyle(.cookies__text).fontSize = 11.5px, lineHeight = 16.675px (=1.45); padding плашки = 8px 0 (8px / 8px), а не 10px 0 12px. Высота плашки 125.7px против 156.9px в портрете 390x844 (33.5% высоты экрана против 18.6%), верх плашки 187.3 / низ 313, бар 319.4–375. Кнопки: «Принять» 378x44, «Подробнее» 378x44, elementFromPoint в центре каждой даёт саму кнопку; реальный клик по «Подробнее» открыл модалку (.modal.is-open), реальный клик по «Принять» в отдельном контексте закрыл плашку (visibility:hidden, aria-hidden=true, флаг gory-knig:cookies:v1). Горизонтального скролла нет: scrollWidth=clientWidth=812, overflow 0. При прокрутке в самый низ (scrollY=max=1688) подвал заканчивается на 175, плашка начинается на 187.3 — подвал читается над плашкой. Ошибок в консоли нет.",
+      "screenshotPath": "/Users/rustamismagilov/Desktop/AGENTS/evidence/ux-verify-gory-knig-cookies-fix2/l1-01-812x375-landscape-banner.png",
+      "extraScreenshots": [
+        "/Users/rustamismagilov/Desktop/AGENTS/evidence/ux-verify-gory-knig-cookies-fix2/l1-02-812x375-landscape-scrolled-bottom.png",
+        "/Users/rustamismagilov/Desktop/AGENTS/evidence/ux-verify-gory-knig-cookies-fix2/l1-03-812x375-more-clicked.png",
+        "/Users/rustamismagilov/Desktop/AGENTS/evidence/ux-verify-gory-knig-cookies-fix2/l1-04-390x844-portrait-for-comparison.png",
+        "/Users/rustamismagilov/Desktop/AGENTS/evidence/ux-verify-gory-knig-cookies-fix2/l1-05-812x375-after-accept-click.png"
+      ],
+      "observationsFile": "/Users/rustamismagilov/Desktop/AGENTS/evidence/ux-verify-gory-knig-cookies-fix2/l1-observations.json"
+    },
+    {
+      "id": "m6-portrait-regression",
+      "status": "passed",
+      "observed": "390x844, max-height:480px не совпал — портретный режим прежний: font-size 12px, padding 10px 0 12px, высота плашки 156.9px (18.6% экрана), плашка 625.1–782, нижнее меню 788.4–844 (4 пункта по 54.6px), то есть плашка над баром с зазором 6.4px. Кнопки «Принять» и «Подробнее» по 44px высотой (CSS height 44px), elementFromPoint по центру «Принять» попадает в кнопку. Hit-test по «Корзине» (центр 243.75/816.7) даёт svg внутри [data-open-panel=cart]; реальный клик открыл шторку .drawer.is-open, бар остался видимым (z-index 75 против 58 у плашки). При прокрутке до низа (scrollY=max=3617) подвал 390.4–612.8, плашка начинается на 625.1 — подвал виден целиком над плашкой с зазором 12.3px, запас снизу body padding-bottom 231px (74px бар + 157px --cookies-h) работает. После «Принять» плашка скрылась, запас снялся до body padding-bottom 62px. Горизонтального скролла нет (390=390), ошибок в консоли нет.",
+      "screenshotPath": "/Users/rustamismagilov/Desktop/AGENTS/evidence/ux-verify-gory-knig-cookies-fix2/m6-03-390x844-scrolled-bottom.png",
+      "extraScreenshots": [
+        "/Users/rustamismagilov/Desktop/AGENTS/evidence/ux-verify-gory-knig-cookies-fix2/m6-01-390x844-portrait-first-screen.png",
+        "/Users/rustamismagilov/Desktop/AGENTS/evidence/ux-verify-gory-knig-cookies-fix2/m6-02-390x844-cart-panel-opened.png",
+        "/Users/rustamismagilov/Desktop/AGENTS/evidence/ux-verify-gory-knig-cookies-fix2/m6-04-390x844-after-accept.png"
+      ],
+      "observationsFile": "/Users/rustamismagilov/Desktop/AGENTS/evidence/ux-verify-gory-knig-cookies-fix2/m6-observations.json"
+    }
+  ],
+  "notes": [
+    "Компактный режим в ландшафте включён именно по @media (max-height: 480px) — при 375px высоты совпадает; в портрете 844px правило не применяется.",
+    "Отданная сборка уже содержит компактный блок в конце mobile.css, поэтому computed font-size в ландшафте 11.5px, а не 12px — то есть фикс на сервере живой."
+  ]
+}

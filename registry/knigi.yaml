@@ -14,8 +14,8 @@ stack:
   # package.json в репозитории нет: сборка и тесты на встроенных средствах Node.
   build: "scripts/build-site.js (сборка статического сайта)"
   content: "src/pages + src/partials"
-  # Источник: 86 тестов (подсказки + вход/регистрация), из них shop.hints 13, shop.profile 11. Копия в ready: 72 теста.
-  tests: "node --test — источник 86 (build 6, index 2, pages 25, shop.catalog 11, shop.cart 10, shop.hints 13, shop.menu 8, shop.profile 11); копия в ready 72 (build 6, index 2, pages 20, shop.catalog 11, shop.cart 10, shop.menu 8, api 10, shop.api 5)"
+  # Источник: 101 тест (подсказки, вход/регистрация, плашка про куки), из них shop.hints 13, shop.profile 11, shop.cookies 10. Копия в ready: 72 теста.
+  tests: "node --test — источник 101 (build 6, index 2, pages 28, shop.catalog 13, shop.cart 10, shop.cookies 10, shop.hints 13, shop.menu 8, shop.profile 11); копия в ready 72 (build 6, index 2, pages 20, shop.catalog 11, shop.cart 10, shop.menu 8, api 10, shop.api 5)"
 db: "нет — сайт статический; в ready каталог приходит из PostgreSQL через /api/"
 deploy: "через проект ready: собранный knigi/dist отдаёт Django (локально) или nginx (прод); ветка knigi, миграция 0097"
 main_branch: main
@@ -27,7 +27,7 @@ agent_rules:
   - "нет package.json — не добавлять зависимости без подтверждения; только встроенные модули Node"
   - "правки витрины для прода — в ready/knigi/src|assets, затем node scripts/build-site.js и node --test; источник ~/Desktop/knigi — история, не место для правок «на прод»"
 gotchas:
-  - "две копии разошлись: в источнике есть «подсказки» (shared/hints.html, shop.hints.test.js) и «вход/регистрация» (shared/drawer-profile.html, shop.profile.test.js), в ready/knigi их нет — переносить вручную, не перезаписывать копию"
+  - "две копии разошлись: в источнике есть «подсказки» (shared/hints.html, shop.hints.test.js) «вход/регистрация» (shared/drawer-profile.html, shop.profile.test.js) и плашка куки (shared/cookies.html, shop.cookies.test.js), в ready/knigi их нет — переносить вручную, не перезаписывать копию"
   - "dist/ в ready/knigi теперь В git (на проде нет node); в источнике ~/Desktop/knigi dist/ по-прежнему удаляется сборкой"
   - "сборка требует системный zip; инлайн CSS/JS срабатывает только на точные шаблоны тегов"
   - "порядок скриптов в src/pages: api.js → data.js → shop.js, иначе shop.js стартует без слоя API"
@@ -35,6 +35,7 @@ gotchas:
   - "knigi.md закоммичен в источнике (21 раздел), в ready/knigi дополнен пометкой о статусе интеграции"
   - "11 из 16 замечаний кодревью открыты (review.md) — к публикации как отдельный сайт не готов"
   - "вход и регистрация в источнике — демонстрационные: пароль не проверяется и не сохраняется, в localStorage только имя и почта (gory-knig:user:v1); настоящая авторизация — только с сервером (ready)"
+  - "плашка согласия на куки (shared/cookies.html, слой 58) есть только в источнике; в ready/knigi её нет; флаг в localStorage — gory-knig:cookies:v1"
   - "в комментариях partials не писать значения data-атрибутов (data-open-panel=\"...\" и т.п.) — тесты считают вхождения по разметке и ловят лишнее"
-last_commit: "источник 2026-12-08 — bdb90b5 (подсказки) + незакоммиченные «вход и регистрация»; ready/knigi — 21d1505 (интеграция: storefront API, заказы, is_published)"
+last_commit: "источник 2026-12-09 — 31bc50c (вход и регистрация) + незакоммиченная «плашка про куки»; ready/knigi — 21d1505 (интеграция: storefront API, заказы, is_published)"
 
