@@ -22,7 +22,7 @@ main_branch: main
 git_remote: git@github.com:fitnesssensei/ready.git
 branches:
   production: "состояние, совпадающее с сервером"
-  knigi: "витрина «Горы книг»: storefront API, заказы, is_published, миграция 0097, фото книг в Яндекс Облаке (ветка yaFoto влита мержем 347aed2); в main не слита"
+  knigi: "витрина «Горы книг»: storefront API, заказы, is_published, миграция 0097, фото книг в Яндекс Облаке (ветка yaFoto влита мержем 347aed2); влита в main fast-forward 2026-12-12 (8d6994f)"
   other: ["feature/filters", "feature/zip-export", "feature/avito-xml", "fix-tnved", "backup-*", "yaFoto (влита в knigi)"]
 ci: "не найдено в репозитории"
 # Хост и пользователь есть в README (раздел 15); паролей в архиве нет.
@@ -44,4 +44,4 @@ gotchas:
   - "каталог витрины = is_published=True + stock>0 + price>0; без флага витрина пустая"
   - "knigi/dist в git — править src/assets и пересобирать node scripts/build-site.js"
   - "upload_book_photos массово перезаписывает Book.photos — на проде только после pg_dump и явного «да»"
-last_commit: "2026-12-12 — ветка knigi: мерж yaFoto (фото в Яндекс Облаке), 99 тестов, head 347aed2"
+last_commit: "2026-12-12 — knigi = main = 8d6994f (мерж yaFoto, фото в Яндекс Облаке, 99 тестов, хвосты README/.env.example); production отдельно — 12239b7"
