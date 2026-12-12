@@ -8,8 +8,8 @@ stack:
   language: Python
   framework: Django 5.1.4
   orm: Django ORM
-  extra: openpyxl (Excel и шаблон Ozon), python-decouple (.env), PyYAML; витрина knigi — статический HTML+JS (Node только для сборки)
-  tests: "Django TestCase — 55 тестов (admin_panel 25 + storefront 30); Node — 72 теста в knigi/"
+  extra: openpyxl (Excel и шаблон Ozon), python-decouple (.env), PyYAML, boto3 1.44.7 (фото в Yandex Object Storage); витрина knigi — статический HTML+JS (Node только для сборки)
+  tests: "Django TestCase — 99 тестов (admin_panel 69 + storefront 30); Node — 72 теста в knigi/"
 apps:
   admin_panel: "каталог Book (~60 полей), Category, OzonTemplate, прокси ManualBook/EksmoBook, заказы витрины Order/OrderItem, Subscription"
   storefront: "витрина «Горы книг»: JSON API /api/* без DRF и отдача knigi/dist по /"
@@ -22,8 +22,8 @@ main_branch: main
 git_remote: git@github.com:fitnesssensei/ready.git
 branches:
   production: "состояние, совпадающее с сервером"
-  knigi: "витрина «Горы книг»: storefront API, заказы, is_published, миграция 0097 (в main не слита)"
-  other: ["feature/filters", "feature/zip-export", "feature/avito-xml", "fix-tnved", "backup-*", "yaFoto"]
+  knigi: "витрина «Горы книг»: storefront API, заказы, is_published, миграция 0097, фото книг в Яндекс Облаке (ветка yaFoto влита мержем 347aed2); в main не слита"
+  other: ["feature/filters", "feature/zip-export", "feature/avito-xml", "fix-tnved", "backup-*", "yaFoto (влита в knigi)"]
 ci: "не найдено в репозитории"
 # Хост и пользователь есть в README (раздел 15); паролей в архиве нет.
 server: "VDS (v3144166.hosted-by-vdsina.ru), каталог /home/<user>/ready, gunicorn + systemd"
@@ -34,10 +34,14 @@ agent_rules:
   - "значения из .env не читать и не выводить"
 gotchas:
   - "README ссылается на доки.md, фактически файл — READdoki.md"
-  - "README описывает admin_panel/storage_s3.py и настройки PHOTO_S3_*/YC_S3_* — кода и настроек нет"
+  - "фото книг идут в Yandex Object Storage: storage_s3.py и настройки PHOTO_S3_*/YC_S3_* есть в knigi (мерж yaFoto 347aed2); boto3 в requirements — на сервере pip install до рестарта gunicorn"
+  - "публичное чтение бакета включается только в консоли YC: у статического ключа нет прав на policy/ACL (AccessDenied на put_bucket_policy/put_bucket_acl/put_object_acl)"
+  - "имя бакета в YC только строчными: заглавная буква → 400 Bad Request; is_enabled() формат не проверяет"
+  - "публичность ссылки проверять на реальном объекте: на несуществующем ключе YC отдаёт 404 при любых правах (200 = открыто, 403 = закрыто)"
   - "ALLOWED_HOSTS по умолчанию '*'"
   - "локально DB_USER=postgres из .env не имеет прав на таблицы — запускать с DB_USER=<системный пользователь>"
   - "select_for_update() + select_related() на nullable FK → ошибка PostgreSQL; блокировку брать без join"
   - "каталог витрины = is_published=True + stock>0 + price>0; без флага витрина пустая"
   - "knigi/dist в git — править src/assets и пересобирать node scripts/build-site.js"
-last_commit: "2026-12-08 — ветка knigi: витрина «Горы книг» (storefront API, заказы, is_published), head 21d1505"
+  - "upload_book_photos массово перезаписывает Book.photos — на проде только после pg_dump и явного «да»"
+last_commit: "2026-12-12 — ветка knigi: мерж yaFoto (фото в Яндекс Облаке), 99 тестов, head 347aed2"

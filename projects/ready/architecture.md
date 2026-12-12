@@ -9,17 +9,21 @@ shop_admin/        проект: settings.py (decouple), urls.py, wsgi.py, asgi.
 admin_panel/       основное приложение:
   models.py        OzonTemplate, Category, Book (+ is_published), ManualBook, EksmoBook,
                    Order, OrderItem, Subscription
-  admin.py         админка с autocomplete_fields, кастомные действия, «Заказы витрины»
+  admin.py         админка с autocomplete_fields, кастомные действия, «Заказы витрины»,
+                   сохранение фото книги в Яндекс Облако (fallback — локально)
+  storage_s3.py    транспорт в Yandex Object Storage: ключ объекта, публичный URL,
+                   upload_book_photo, resolve_photo_url (с 2026-12-12, мерж yaFoto)
   views.py         экспорт в Excel и Excel-шаблон Ozon
-  widgets.py       виджет загрузки нескольких фото
+  widgets.py       виджет загрузки нескольких фото (photo_items через resolve_photo_url)
   ozon_api.py      клиент Ozon Seller API — сейчас закомментирован
-  management/commands/  13 команд: export_to_ozon, check_ozon_import,
+  management/commands/  14 команд: export_to_ozon, check_ozon_import,
                         apply_dims_from_json, convert_dims_to_mm,
                         fill_dims_from_annotation, fill_isbn_digits,
                         get_ozon_category_info, get_ozon_types,
                         prepare_eksmo_for_ozon, update_eksmo_dimensions,
                         publish_books (флаг «на витрине»),
-                        seed_demo_books (14 демо-книг локально)
+                        seed_demo_books (14 демо-книг локально),
+                        upload_book_photos (локальные фото -> бакет)
   templates/admin_panel/  шаблоны админки и демо-страниц
 storefront/        витрина «Горы книг» (с 2026-12-08):
   api.py           /api/books/, /categories/, /conditions/, /orders/, /subscribe/
