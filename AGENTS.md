@@ -46,6 +46,7 @@
 | Оглавление большого файла | `./bin/memory toc <файл>` — не читать целиком |
 | Нужен сервер | `servers/`, и только по явной просьбе человека |
 | Правила безопасности | `docs/rules/safety.md`; git — `docs/rules/git.md`; деплой — `docs/rules/deploy.md` |
+| Сабагент, делегирование | `docs/rules/subagents.md`; `.env` и файлы с секретами сабагенту читать нельзя |
 | Сценарий целиком | `docs/skills/start-project.md`, `review.md`, `root-cause.md`, `deploy-plan.md`, `answer-format.md` |
 | Появилось новое правило | файл в `docs/rules/` + одна строка-триггер сюда |
 
