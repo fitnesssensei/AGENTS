@@ -95,8 +95,75 @@
   `storage_s3.resolve_photo_url()` — её используют виджет фото и экспорт Ozon.
 - Команда `upload_book_photos` массово заливает локальные фото и перезаписывает `Book.photos`:
   на проде только после `pg_dump` и явного «да».
-- Тесты: `manage.py test` → 99 (admin_panel 69 + storefront 30), сеть в них замокана
-  (`storage_s3.is_enabled` / `upload_book_photo`). Локально — с `DB_USER=<системный пользователь>`.
+- С 2026-12-14 фото, снятые в форме админки или удалённые вместе с книгой (в т.ч. массово из
+  списка), удаляются из бакета: `BaseBookAdmin._delete_cloud_photos` → `storage_s3.delete_book_photos`
+  (`delete_objects`, пачки ≤1000). Удаление идёт в `transaction.on_commit` (при откате транзакции
+  файлы целы). Файл, на который ещё ссылается другая книга, не трогается: проверка идёт одним
+  `Q(photos__contains=[...]) | ...` на пачку ≤200 (`CLOUD_PHOTO_BATCH`), с вариантами ссылки
+  (сырая/каноническая) и сравнением по ключу (`_photo_identity`); за операцию — не больше
+  `constants.MAX_CLOUD_PHOTO_DELETES` (1000) фото, остальное в лог и предупреждение. Ошибка БД
+  или облака → `messages.warning`, сохранение книги не падает. Массовое удаление (`delete_queryset`)
+  идёт пачками по `DELETE_QUERYSET_CHUNK` (500) книг.
+- Проверка `photos @> '["..."]'::jsonb` быстрая только с GIN-индексом: `book_photos_gin`
+  (`jsonb_path_ops`, миграция `0099_book_photos_gin_index`, `AddIndexConcurrently` — запись
+  не блокируется). Без него — seq-scan по ~726 тыс. строк на каждый запрос.
+- `_save_uploaded_photos` проверяет формат до облака и до `media/` (`storage_s3.ALLOWED_EXTENSIONS`):
+  `.bmp` и прочее отклоняются с предупреждением «не сохранено». `.zip` **принимается** и
+  распаковывается `photo_zip.extract_images()` до загрузки: в облако/`media/` уходят отдельные
+  картинки (естественный порядок имён, папки отрезаются, `__MACOSX`/`.DS_Store` молча, прочие
+  не-изображения — счётчик `skipped` в предупреждении). Защита от zip-бомбы: не больше
+  `MAX_ZIP_IMAGES=100` картинок и `MAX_ZIP_UNPACKED_BYTES=200 МБ` распакованного (плюс проверка
+  фактически прочитанного). Битый zip / zip без картинок → предупреждение «Архив … не распакован».
+  Лимит слотов `MAX_BOOK_PHOTOS` передаётся в `_save_uploaded_photos(..., limit)` числом (из zip
+  картинок больше, чем файлов формы); срез — с предупреждением «сохранены первые N из M».
+  Виджет: `accept="image/*,.zip"`. До 2026-12-14 `.zip` молча сохранялся в `media/` и попадал
+  в `Book.photos` (так у книги 729922 «Обрыв» появился `book_photos/3e44271f-...zip`, 943 КБ).
+  2026-12-14 фото 729922/729923 перезалиты в облако (6 и 5 jpeg в `book_photos/11560/` и
+  `book_photos/11561/`, zip-пути из `Book.photos` убраны; сами zip-файлы в `media/book_photos/`
+  остались неиспользуемыми; сирота `book_photos/id-729922/…jpg` в бакете оставлена по решению владельца).
+  2026-12-15 main (4b05897) выкачен на прод, 0099 GIN-индекс `book_photos_gin` применён.
+  Реальную загрузку zip через админку на проде ещё не проверяли на живой книге.
+- `storage_s3._book_folder`: папка = sku, если в нём есть латинские буквы («AB-12») **или** sku
+  целиком ASCII (числовой артикул Ozon «11560» → `book_photos/11560/`); кириллица → `id-<pk>`.
+- `object_key_from_photo_url` удаляет только ключи своего бакета под префиксом `book_photos/`
+  (по `YC_S3_PUBLIC_BASE_URL`); `?query`, `#fragment`, `..` и чужие ключи отбраковываются.
+- Тесты: `manage.py test` → 207 (admin_panel 179 + storefront 28), сеть в них замокана
+  (`storage_s3.is_enabled` / `upload_book_photo` / `delete_book_photos`). Локально — с `DB_USER=<системный пользователь>`.
+
+## Админка: группы и разделы (сессия 2026-12-12)
+
+- Индекс `/admin/` группируется по `app_label`. Группа «Магазин» («Заказы витрины»,
+  «Книги из Ozon», «Подписки») — синтетическая: `admin_panel/shop_group.py` оборачивает
+  `AdminSite.get_app_list`. Новый раздел в эту группу добавляется строкой в
+  `shop_group.SHOP_MODEL_NAMES`, миграций не нужно.
+- Модель `Book` в индексе НЕ показывается (`BookRedirectAdmin.has_module_permission → False`) —
+  это задумано: вместо неё «Каталог — админка» и «База книг». Тест, ожидающий «Книги» в индексе,
+  падал именно на этом.
+- `redirect('admin:имя', args=[pk])` не работает: `args` уходит в `reverse` как kwargs →
+  `NoReverseMatch`. Правильно — позиционно: `redirect('admin:имя', pk)`. Ошибка была в
+  `BookRedirectAdmin` для Эксмо/manual, исправлена вместе с веткой `ozon`.
+- Схема Ozon: миграция `0098_ozon_book_section` (прокси `OzonBook`, `isbn` 20→60,
+  `isbn_2`, choices `source`) применяется за ~1 с даже на 727 тыс. строк; данные не менялись.
+- Импортёр книг Ozon готов, но не запускался: `admin_panel/ozon_import.py` (логика) +
+  `import_ozon_books.py` (CLI, `--dry-run/--limit/--force`). `--dry-run` базу не трогает.
+  `bulk_create` не вызывает `Book.save()`, поэтому `isbn_digits` считается в `map_row`.
+- Тестов теперь 150; локальный прогон — `DB_USER=$(whoami) ./venv/bin/python manage.py test`.
+- Фото из выгрузки `shops/`: рядом с `01.jpg` macOS держит служебные `._01.jpg` (163 байта).
+  При `tar`/`scp` они попадают на сервер и заливаются в бакет как «фото» — `scan_shops`
+  их пропускает (`not path.name.startswith('.')`). Проверять размер объектов: мусор < 1 КБ.
+- Прод до 2026-12-12 был **без** `PHOTO_S3_*`/`YC_S3_*` в `.env`: `storage_s3.is_enabled()` = False,
+  и любая загрузка через админку уходила в локальное `media/`. Ключи перенесены из рабочего
+  `.env` (без вывода значений), бэкап — `~/backup_env_2026-12-12_1056`. Перед заливкой
+  фото проверять `is_enabled()`, после правки `.env` — перезапускать gunicorn.
+- Заливка «через админку» скриптом: POST на `/admin/admin_panel/ozonbook/add/` тест-клиентом
+  (`force_login`), файлы — списком под ключом `photos`; `Client(SERVER_NAME=<хост из ALLOWED_HOSTS>)`,
+  иначе 400 (`testserver` не в списке хостов).
+- Витрина: фотографии рисует `mediaMarkup()` в `knigi/assets/js/shop.js` (фото есть → `img.book-photo`,
+  нет → `coverMarkup`). Сборка `dist/` коммитится: после правок JS/CSS обязателен
+  `cd knigi && node scripts/build-site.js`, иначе прод продолжит отдавать старый `dist/`.
+  Тесты витрины — `cd knigi && node --test` (128), не `node --test tests/` (падает на Node 24).
+- Книга попадает в каталог только при `is_published=True` **и** `price > 0`, **и** `stock > 0`
+  (`storefront/api.py::visible_books`). Публикация — прод-действие, нужно явное «да».
 
 ## Правила проекта
 

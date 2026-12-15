@@ -7,12 +7,25 @@
 ```
 shop_admin/        проект: settings.py (decouple), urls.py, wsgi.py, asgi.py
 admin_panel/       основное приложение:
-  models.py        OzonTemplate, Category, Book (+ is_published), ManualBook, EksmoBook,
-                   Order, OrderItem, Subscription
+  models.py        OzonTemplate, Category, Book (+ is_published, isbn_2; GIN-индекс
+                   book_photos_gin на photos, миграция 0099), ManualBook,
+                   EksmoBook, OzonBook, Order, OrderItem, Subscription
   admin.py         админка с autocomplete_fields, кастомные действия, «Заказы витрины»,
-                   сохранение фото книги в Яндекс Облако (fallback — локально)
-  storage_s3.py    транспорт в Yandex Object Storage: ключ объекта, публичный URL,
-                   upload_book_photo, resolve_photo_url (с 2026-12-12, мерж yaFoto)
+                   сохранение фото книги в Яндекс Облако (fallback — локально);
+                   снятые в форме и удалённые вместе с книгой фото убираются из бакета
+                   (`_delete_cloud_photos`, с 2026-12-14)
+  shop_group.py    группа «Магазин» в индексе админки: обёртка AdminSite.get_app_list,
+                   выносит заказы/подписки/книги Ozon из общей группы admin_panel
+  ozon_import.py   маппинг выгрузки Ozon (books.json) → Book: ярлыки из constants.py,
+                   карта 48 категорий → genre, split ISBN, import_rows(dry_run/limit/force)
+  storage_s3.py    транспорт в Yandex Object Storage: ключ объекта (папка = sku, в т.ч.
+                   числовой «11560», иначе id-<pk>), публичный URL, upload_book_photo,
+                   delete_book_photo / delete_book_photos (пачкой, только свой бакет
+                   под book_photos/ по `YC_S3_PUBLIC_BASE_URL`), resolve_photo_url
+                   (с 2026-12-12, мерж yaFoto)
+  photo_zip.py     распаковка .zip с фото из админки: картинки в естественном порядке,
+                   мусор архиваторов пропускается, лимиты MAX_ZIP_IMAGES /
+                   MAX_ZIP_UNPACKED_BYTES (защита от zip-бомбы)
   views.py         экспорт в Excel и Excel-шаблон Ozon
   widgets.py       виджет загрузки нескольких фото (photo_items через resolve_photo_url)
   ozon_api.py      клиент Ozon Seller API — сейчас закомментирован
@@ -34,6 +47,7 @@ storefront/        витрина «Горы книг» (с 2026-12-08):
 knigi/             статическая витрина: src/, assets/ (api.js, data.js, shop.js),
                    tests/ (node --test), dist/ (сборка, в git)
 import_books.py, import_ast.py, import_eksmo_books.py   legacy-импорт (source=eksmo/ast)
+import_ozon_books.py     импорт Ozon (source='ozon') в раздел «Книги из Ozon»; не запускался
 merge_json.py, extract_dims.py, fix_modern_*.py          обработка JSON-выгрузок
 deploy/optimize_A.sh      тюнинг прода: DEBUG=False, PostgreSQL, gunicorn, индекс
 deploy/measure_admin.py   замеры страниц админки «до/после»
@@ -60,6 +74,18 @@ management-команды → БД `Book` → админка (правка, фо
 списывается в `transaction.atomic()`, номер `GK-000123` присваивается после вставки.
 Если API недоступен, витрина показывает демо-каталог `knigi/assets/js/data.js`
 и плашку «каталог временно недоступен».
+
+### Кэширование (три слоя, ветка `keshirovsniye`)
+
+| Слой | Где | Что кэширует | Инвалидация |
+|---|---|---|---|
+| 1. HTTP | `storefront/views.py`, `storefront/middleware.py` | страницы `knigi/dist` с `ETag` (mtime+размер) и `Last-Modified`, 304 без тела; gzip только для витрины и `/api/` | пересборка `dist` меняет mtime → новый ETag |
+| 2. API | `storefront/api.py` | готовые ответы `/api/books/`, `/api/books/<pk>/`, `/api/categories/`, `/api/conditions/` в `django.core.cache` + `ETag`/304 | ключ содержит отпечаток каталога (число видимых книг + `max(updated_at)`); `queryset.update()` ждёт `STOREFRONT_CATALOG_CACHE_TTL`=120 с |
+| 3. Браузер | `knigi/assets/js/api.js`, `shop.js` | первая страница каталога и фильтры в `localStorage` (`gory-knig:cache:v1:*`, TTL 10 мин, ≤300 КБ) | `onUpdate` перерисовывает свежими данными; `clearCache()` после заказа; перезапрос каталога перед оформлением |
+
+Замеры локально (Playwright, 1280×800): первый `.book-card` на 92–174 мс, повторная
+загрузка 28–30 мс; при перезагрузке документ и все три ответа API отдаются как 304.
+GZipMiddleware ограничен витриной/API: в админке CSRF-токены (риск BREACH).
 
 
 ## Маршруты (`shop_admin/urls.py`)
