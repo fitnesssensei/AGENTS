@@ -44,4 +44,4 @@ gotchas:
   - "каталог витрины = is_published=True + stock>0 + price>0; без флага витрина пустая"
   - "knigi/dist в git — править src/assets и пересобирать node scripts/build-site.js"
   - "upload_book_photos массово перезаписывает Book.photos — на проде только после pg_dump и явного «да»"
-last_commit: "2026-12-15 — main = origin/main = 4b05897 и он же на проде (выкачен: 0099 GIN book_photos_gin, автоудаление фото из S3, распаковка .zip в админке, числовой sku в папке, sku Ozon); бэкап backup_db_2026-12-15_1257.sql.gz; ветка keshirovsniye — кэширование (слой 1/2/3), не влита и не выкачена (merge в main без конфликтов, проверить 14.12)"
+last_commit: "2026-12-16 — main = origin/main = cb67635 и он же на проде (выкачен: единая адаптивная витрина, вертикальные карточки 22vh, автор вырезан из названия); до него 6b7d58c (кэш витрины: 304, API, localStorage)"
