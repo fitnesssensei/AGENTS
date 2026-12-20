@@ -43,4 +43,4 @@ assertions:
 - Cloudflare: включить Proxied на A `@`/`www`, SSL/TLS = Full (strict), Always Use HTTPS; дождаться Universal SSL.
 - Сервер `.env`: ALLOWED_HOSTS/CSRF_TRUSTED_ORIGINS с goraknig.ru/www, MEDIA_BASE_URL=https://goraknig.ru/media/, рестарт gunicorn — не проверялось.
 - SEO-хвосты: SITE_URL в settings (канонические URL в robots/sitemap), `<lastmod>` в sitemap, canonical/OG/favicon в index.html, /favicon.ico отдаёт 404.
-- Коммиты в ready и AGENTS не делались — изменения лежат локально, коммит за человеком.
+- Коммиты: ready — `530cce9` в ветке `main` (запушен в origin/main); первая попытка ушла в ветку `Varnish` (deee673), по указанию человека Varnish сброшен на `5bdbf5c` и запушен force-with-lease; AGENTS — `d71bf88` в main.
