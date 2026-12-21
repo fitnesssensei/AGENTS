@@ -17,7 +17,7 @@ db: "PostgreSQL (psycopg2-binary 2.9.10)"
 # Проверено по README, раздел 15: git pull + migrate + collectstatic + systemctl restart gunicorn.
 # С 2026-12-08 добавлены страницы витрины (knigi/dist) и схема заказов (миграция 0097):
 # перед migrate обязателен pg_dump — на 0096 сервер уже ронял PostgreSQL в PANIC.
-deploy: "вручную по SSH: git push origin <ветка> → на сервере git pull → pg_dump → check → migrate → collectstatic → restart gunicorn; с 2026-12-21 трафик на проде: nginx :443 → Varnish 127.0.0.1:6081 → nginx 127.0.0.1:8080 → gunicorn unix-сокет (deploy/VARNISH.md, VARNISHplan.md); после деплоя — сброс кэша: sudo varnishadm -S /etc/varnish/secret -T 127.0.0.1:6082 'ban req.url ~ \"^/api/\"' (и ban / и /index.html, если пересобирался knigi/dist)"
+deploy: "вручную по SSH: git push origin <ветка> → на сервере git pull → pg_dump → check → migrate → collectstatic → restart gunicorn; с 2026-12-21 трафик на проде: nginx :443 → Varnish 127.0.0.1:6081 → nginx 127.0.0.1:8080 → gunicorn unix-сокет (deploy/VARNISH.md, VARNISHplan.md); после деплоя — сброс кэша: sudo varnishadm -S /etc/varnish/secret -T 127.0.0.1:6082 'ban req.url ~ \"^/api/\"' (и ban req.url ~ \"^/$\" и ban req.url ~ \"^/index.html$\", если пересобирался knigi/dist; форма 'ban /' даёт Too few parameters)"
 main_branch: main
 git_remote: git@github.com:fitnesssensei/ready.git
 branches:
@@ -45,4 +45,4 @@ gotchas:
   - "knigi/dist в git — править src/assets и пересобирать node scripts/build-site.js"
   - "upload_book_photos массово перезаписывает Book.photos — на проде только после pg_dump и явного «да»"
   - "Varnish на проде (2026-12-21): юнит Ubuntu 24.04 — Type=simple, поэтому в drop-in обязательны -F, -j unix,user=vcache и -S /etc/varnish/secret; varnishadm только через sudo и -S /etc/varnish/secret (иначе Authentication required); systemctl reload varnish не работает (varnishreload без -S) — только restart; кэш в памяти, потолок malloc,64m при RAM 961 МБ"
-last_commit: "2026-12-21 — main = origin/main = a07165e и он же на проде (merge Varnish: VCL, образцы nginx, deploy/VARNISH.md, VARNISHplan.md, 27+2 деплой-теста; до него ede517c — файл подтверждения Яндекса, 530cce9 — домен goraknig.ru). С 2026-12-21 на проде Varnish 7.1.1 (Ubuntu 24.04): nginx :443 → 127.0.0.1:6081 → nginx 127.0.0.1:8080 → gunicorn; backend healthy, TTL 120 с API / 5 мин страница"
+last_commit: "2026-12-21 — main = origin/main = fede4a2 и он же на проде (e86b28c — витрина knigi: карточки-заглушки без фото на время загрузки каталога, 148 тестов, dist пересобран; fede4a2 — .clinerules: кодревью сабагентом, снят запрет на смену ветки). С 2026-12-21 на проде Varnish 7.1.1 (Ubuntu 24.04): nginx :443 → 127.0.0.1:6081 → nginx 127.0.0.1:8080 → gunicorn; backend healthy, TTL 120 с API / 5 мин страница; заказы GK-000001/2 удалены, остатки книг возвращены"
