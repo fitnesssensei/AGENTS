@@ -17,7 +17,7 @@ db: "PostgreSQL (psycopg2-binary 2.9.10)"
 # Проверено по README, раздел 15: git pull + migrate + collectstatic + systemctl restart gunicorn.
 # С 2026-12-08 добавлены страницы витрины (knigi/dist) и схема заказов (миграция 0097):
 # перед migrate обязателен pg_dump — на 0096 сервер уже ронял PostgreSQL в PANIC.
-deploy: "вручную по SSH: git push origin <ветка> → на сервере git pull → pg_dump → check → migrate → collectstatic → restart gunicorn; с 2026-12-21 трафик на проде: nginx :443 → Varnish 127.0.0.1:6081 → nginx 127.0.0.1:8080 → gunicorn unix-сокет (deploy/VARNISH.md, VARNISHplan.md); после деплоя — сброс кэша: sudo varnishadm -S /etc/varnish/secret -T 127.0.0.1:6082 'ban req.url ~ \"^/api/\"' (и ban req.url ~ \"^/$\" и ban req.url ~ \"^/index.html$\", если пересобирался knigi/dist; форма 'ban /' даёт Too few parameters)"
+deploy: "вручную по SSH: git push origin <ветка> → на сервере git pull → pg_dump → check → migrate → collectstatic → restart gunicorn; с 2026-12-21 трафик на проде: nginx :443 → Varnish 127.0.0.1:6081 → nginx 127.0.0.1:8080 → gunicorn unix-сокет (deploy/VARNISH.md, PLANSmd/VARNISHplan.md); после деплоя — сброс кэша: sudo varnishadm -S /etc/varnish/secret -T 127.0.0.1:6082 'ban req.url ~ \"^/api/\"' (и ban req.url ~ \"^/$\" и ban req.url ~ \"^/index.html$\", если пересобирался knigi/dist; форма 'ban /' даёт Too few parameters)"
 main_branch: main
 git_remote: git@github.com:fitnesssensei/ready.git
 branches:

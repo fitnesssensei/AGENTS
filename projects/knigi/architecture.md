@@ -42,7 +42,7 @@
 ```
 
 Контракт API, таблица полей `Book` ↔ карточка и настройки — `ready/README.md` §21,
-план и решения — `ready/planKnigi.md`. Код API — `ready/storefront/`.
+план и решения — `ready/PLANSmd/planKnigi.md`. Код API — `ready/storefront/`.
 
 ## Тесты
 
