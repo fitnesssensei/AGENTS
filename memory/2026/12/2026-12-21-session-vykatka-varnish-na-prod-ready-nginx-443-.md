@@ -19,6 +19,9 @@ assertions:              # обязательная разметка утвер�
     - "varnishstat: MAIN.sess_conn 24, cache_hit 10, cache_miss 7, SMA.s0.g_bytes ~287 КБ при g_space ~64 МБ"
     - "Тесты: manage.py test admin_panel.tests_deploy_config admin_panel.tests_deploy_nginx -> 30 OK (добавлен test_guide_dropin_keeps_ubuntu_unit_flags); manage.py check без замечаний"
     - "certbot renew --dry-run: «Congratulations, all simulated renewals succeeded» (v3144166.hosted-by-vdsina.ru + 2 домена); после него /etc/nginx/sites-available/ready без изменений (md5 828e02888f477504d3d42cdd5113e6dc), nginx -t ok, nginx и varnish active"
+    - "Шаг 2 (C3) выполнен 2026-12-21 через браузерный ux_verifier (Playwright Chromium 148, свежий контекст, 1280x800): 11/11 проверок passed — главная (title ГОРЫ-КНИГ, 60 карточек, счётчик 833 книги), csrftoken cookie, поиск «Пушкин» 60→3, категория «Медицина» 45/833, карточка книги с фото, добавление в корзину, корзина, форма заказа, экран «Заказ GK-000002 принят», /admin/ → 302 /admin/login/ 200, перезагрузка главной; скриншоты evidence/ux-verify-gory-knig-prod-20261221-145100/"
+    - "Тестовый заказ GK-000002 в БД: Тест Приёмка, +7 900 000-00-01, courier, 232.00, new, позиция — книга 729958 «Виктор! Виктор! Свободное падение» (232 ₽); остаток 729958 стал 0 → книга ушла из каталога (/api/books/729958/ → 404, счётчик 833→832 после ban); в varnishlog: VCL_return pass → VCL_call PASS → RespStatus 201. В БД есть и заказ человека GK-000001 (Рустам Исмагилов, 1333.00, 14:37) — не дубль"
+    - "Тестовая подписка test-primechka-20261221@example.com создана через /api/subscribe/ (201, created: true); после смоука сделан ban req.url ~ \"^/api/\" — витрина сразу показала 832 книги"
   assumption:
     - "Пакет varnish на Ubuntu 24.04 мог стартовать сам; остановлен сразу после install в любом случае"
   decision:
@@ -48,7 +51,7 @@ assertions:              # обязательная разметка утвер�
 - Сделано: прод работает через Varnish (`X-Cache: HIT` на API/странице/robots, `/admin/` pass, PURGE снаружи 405, 301 домена на месте); `backend.list` healthy 5/5; Varnish RSS ~90 МБ, available 361 МБ, OOM нет; pass-логика заказа/подписки подтверждена без создания данных.
 
 ## Что осталось
-- Ручной сценарий в браузере (C3 плана: корзина → реальный заказ → админка) — за человеком: он создаёт запись/списывает остаток, агентом не выполнялся.
+- Админка глазами человека: войти в /admin/, убедиться, что видны «Заказы витрины» GK-000001 (человек) и GK-000002 (тест «Тест Приёмка», книга 729958, остаток 1→0) и «Подписки» (test-primechka-20261221@example.com); решить судьбу тестовых записей — удалить заказ GK-000002 и вернуть остаток книги 729958 = 1 (иначе книга не продаётся), удалить тестовую подписку.
 - ~~certbot~~ сделано: `certbot renew --dry-run` прошёл (симуляция продления 3 доменов успешна), конфиг nginx не изменился, nginx -t ok.
 - Фаза D: первые дни смотреть `varnishstat`/`free -m`/`dmesg`; при тесноте RAM — `-s malloc,32m` (и/или `-l 32m`) в drop-in и restart.
 - Пункт `ban` (с `-S /etc/varnish/secret`) — в чек-лист каждого деплоя; обновить `registry/ready.yaml` (deploy/VARNISH.md, last_commit).
