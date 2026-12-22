@@ -10,6 +10,7 @@ assertions:
     - "Тесты: node --test (knigi) → 178 pass (новый тест дефолтного page_size 30; в «Показать ещё» проверяются pageSize=30 и скрытие кнопки на последней странице); Django test --noinput → 351 OK (новые test_default_page_size_is_30 и test_frontend_page_size_matches_api_default — сверка shop.js/api.js с дефолтом API); код-ревью сабагентом"
     - "Деплой: сервер pull --ff-only → 5daf31f; STOREFRONT_PAGE_SIZE=30 MAX=60 (проверено через settings); collectstatic 0; restart gunicorn; ban req.url ^/$, ^/index.html$, ^/api/; backend healthy 5/5"
     - "Смоук прода: / → 200, 186 816 Б, в HTML PAGE_LIMIT = 30 / DEFAULT_PAGE_SIZE = 30; /api/books/ → page_size=30, results=30, count=834, pages=28; page=1 и page=2 по 30 книг, пересечение 0; /book/729958/, /sitemap.xml → 200; в журнале gunicorn ошибок 0"
+    - "README.md обновлён по просьбе человека (коммит e6af53b, main, без выката — README на прод не влияет): строки 96 и 1715 STOREFRONT_PAGE_SIZE 24→30"
   assumption: []
   decision:
     - "Человек: на витрине по 30 книг на страницу, «Показать ещё» добавляет ещё 30; порядок — сначала локально, потом пуш, потом деплой"
@@ -33,6 +34,5 @@ assertions:
 - Откат: git на `538c0e7`, restart gunicorn, ban `/` и `/api/`.
 
 ## Что осталось
-- Обновить `README.md` (24 → 30) — только по явной просьбе человека.
 - Шаг 2 плана веса витрины (WebP-превью `thumbs`) по-прежнему пропущен: карточки грузят оригиналы.
 
