@@ -172,10 +172,31 @@
   (Bitmap Index Scan по `is_published`). Varnish: HIT 0.2 с / MISS 10 с, TTL 120 с — снаружи
   «то быстро, то медленно». Лечение: `ANALYZE admin_panel_book` (+ `ANALYZE` в `publish_books`)
   или индекс под `is_published, stock, price`.
+  **Решено 2026-12-22 (main `538c0e7`, выкачено):** миграция `0101` — частичный индекс
+  `book_visible_idx (id) INCLUDE (updated_at) WHERE is_published AND stock > 0 AND price > 0`
+  (CONCURRENTLY, 48 КБ), миграция `0102` — `ANALYZE admin_panel_book`, затем
+  `VACUUM (ANALYZE) admin_panel_book` (26 с). План стал `Index Only Scan Backward`,
+  COUNT+MAX — 10 мс (было 3.5 с), `/api/books/` на бэкенде 40–65 мс (было 3.3–10 с).
+  Плюс отпечаток каталога кэшируется 30 с (`STOREFRONT_FINGERPRINT_TTL`, сброс в
+  `Book.save()/delete()` только в своём воркере — LocMem у каждого свой), TTL Varnish
+  для API поднят 120 → 300 с (`STOREFRONT_CATALOG_CACHE_TTL` тоже 300).
+- После `systemctl restart varnish` health-проба backend несколько секунд `sick`:
+  Varnish в это время отдаёт снаружи **503** (проверено 2026-12-22). Ждать ~5–10 с,
+  проверять `backend.list` (healthy 3/5) и только потом смоук-тесты; не пугаться 503
+  сразу после рестарта.
 - Фото витрины — **оригиналы** (~442 КБ в среднем, реальные 0.4–1.3 МБ): `thumbs` в API нет
   (шаг 2 плана `PLANSmd/planVesVitriny.md` пропущен 2026-12-21), карточка держит `src` у двух
   слайдов (активный + соседний), `loading="lazy"` на медленной сети грузит на 1–2 экрана вперёд.
   Замер: 10 первых карточек = **9.46 МБ**; S3 отдаёт ~1.0–1.5 МБ/с на соединение (1.16 МБ — 4.2 с).
+- Админка (замер 2026-12-22): быстрые разделы — дашборд 0.12 с, «Книги из Ozon» 0.34 с, «Вручную»
+  0.29 с, карточка книги 0.14 с. Тормозит «База книг» (`/admin/admin_panel/eksmobook/`, показывает все
+  726 276 книг): каждая страница **3–4.4 с**, поиск `?q=` — **7.1 с**. Причина — `ChangeList` Django
+  всегда считает `paginator.count` (`SELECT COUNT(*) FROM admin_panel_book`, 3–4 с: seq scan 1 ГБ,
+  `relallvisible = 0` — VACUUM не запускался, index-only невозможен); `show_full_result_count = False`
+  это не отключает. Поиск — 14 полей `UPPER(...) LIKE '%…%'` по 726 тыс. строк (pg_trgm доступен, не
+  установлен). Плюс N+1: ~102 запроса на страницу (`category` без `list_select_related`), HTML 214–220 КБ.
+  Лечение: `VACUUM (ANALYZE) admin_panel_book`; `list_select_related = ('category',)`; при желании
+  приблизительный счётчик для нефильтрованного списка или pg_trgm-индексы под поиск.
 
 ## Правила проекта
 
