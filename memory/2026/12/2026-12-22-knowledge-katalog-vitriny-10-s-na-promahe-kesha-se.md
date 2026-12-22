@@ -15,7 +15,40 @@ assertions:
     - "Главная: 186 384 Б raw / 46 КБ gzip, 4 шрифта woff2 = 126 КБ — не узкое место"
   assumption:
     - "ANALYZE admin_panel_book (или составной индекс) вернёт промаху каталога ~0.2–0.5 с — на проде не проверялось, нужно «да»"
+    - "после VACUUM (ANALYZE) admin_panel_book unfiltered COUNT(*) пойдёт index-only scan по индексу 21–43 МБ и займёт ~0.1–0.3 с (не проверено: VM пуст)"
   decision: []
+---
+
+## Админка (замер 2026-12-22, RequestFactory + суперюзер, только SELECT)
+
+| Страница | Время | Узкое место |
+|---|---|---|
+| `/admin/` (дашборд) | 0.12 с | — |
+| `/admin/admin_panel/ozonbook/` (832 книги) | 0.34 с | — |
+| `/admin/admin_panel/manualbook/` (766 книг) | 0.29 с | — |
+| `/admin/admin_panel/eksmobook/` («База книг», **все 726 276 книг**) | **4.36 с** | `SELECT COUNT(*) FROM admin_panel_book` — 4.13 с |
+| `eksmobook/?p=2` | 3.57 с | COUNT 3.27 с |
+| `eksmobook/?o=1` / `?o=6` (сортировки) | 3.04 / 3.22 с | COUNT 2.84 / 2.94 с |
+| `eksmobook/?period=from2011` | 3.20 с | COUNT 2.96 с |
+| `eksmobook/?q=Пушкин` (поиск) | **7.14 с** | COUNT 5.17 с + страница 1.75 с (14 полей `UPPER(...) LIKE '%…%'`) |
+| `/admin/admin_panel/eksmobook/2868/change/` | 0.14 с | — |
+| `/admin/admin_panel/category/`, `/order/` | 0.03–0.04 с | — |
+
+- Django 5.2 `ChangeList.get_results` всегда вызывает `paginator.count` → `SELECT COUNT(*)`; `show_full_result_count = False` отключает только «полный» счётчик, не этот.
+- `relallvisible = 0` у `admin_panel_book` (VACUUM не запускался) → index-only scan невозможен; с `SET enable_seqscan=off` планировщик идёт в `Bitmap Heap Scan` через `book_photos_gin` — **17 с** (хуже seq scan).
+- Индексы таблицы: 21–43 МБ (`book_publisher_created_idx` 43 МБ и т.д.), поэтому index-only COUNT после VACUUM ожидается быстрым.
+- N+1: каждый changelist делает ~102 запроса — `category` в `list_display` без `list_select_related`, по запросу на строку (100 строк × 1 мс). HTML страницы 214–220 КБ (30 колонок × 100 строк).
+- `pg_trgm` в PostgreSQL доступен (1.6, не установлен) — вариант для поиска; БД 1073 МБ.
+- Источники книг: eksmo 577 658, ast 147 818, ozon 832, manual 766. У `EksmoBookAdmin.get_queryset` фильтра по source нет — «База книг» показывает все.
+
+## Повторный замер после фикса (2026-12-22 ~12:10)
+
+Сделано на проде (не мной): `VACUUM (ANALYZE) admin_panel_book` (last_vacuum/last_analyze 09:07, `relallvisible` 0 → 99 472 из 100 007) + коммит `538c0e7` «витрина: частичный индекс book_visible_idx, кэш отпечатка каталога и TTL API 5 мин» (миграции `0101_book_visible_idx`, `0102_analyze_book_stats`).
+
+- Админка: `/admin/` 0.09 с; ozonbook 0.30 с; **eksmobook 0.41 с** (COUNT 0.154 с — index-only scan), `?p=2` 0.33 с, `?o=1` 0.35 с, `?period=from2011` 0.24 с (COUNT 0.024 с), change 0.07 с, manualbook 0.37 с, category 0.01 с, order 0.04 с.
+- Осталось: **поиск `eksmobook/?q=Пушкин` — 7.48 с** (COUNT 5.35 с + страница 1.93 с, 14 полей `UPPER LIKE`), N+1 102 запроса (`category` без `list_select_related`), HTML 214–220 КБ.
+- Витрина снаружи: MISS `/api/books/?page=1&page_size=60&sort=popular` 0.22 с, `sort=price` 0.26 с, `/api/books/729958/` 0.16 с, `/book/729958/` 0.18 с (было 10 с / 3.5 с / 0.33 с); HIT — `X-Cache: HIT`, `Age: 0`, `Cache-Control: public, no-cache` (TTL API 5 мин).
+- Фото по-прежнему оригиналы (шаг 2 с WebP-превью не делался) — мобильный вес не изменился.
 ---
 
 # KNOWLEDGE: каталог витрины 10 с на промахе кэша: seq scan по 1 ГБ и оригиналы фото
