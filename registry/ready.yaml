@@ -23,7 +23,7 @@ git_remote: git@github.com:fitnesssensei/ready.git
 branches:
   production: "состояние, совпадающее с сервером"
   knigi: "витрина «Горы книг»: storefront API, заказы, is_published, миграция 0097, фото книг в Яндекс Облаке (ветка yaFoto влита мержем 347aed2); влита в main fast-forward 2026-12-12 (8d6994f)"
-  other: ["feature/filters", "feature/zip-export", "feature/avito-xml", "fix-tnved", "backup-*", "yaFoto (влита в knigi)", "keshirovsniye — три слоя кэширования (локально, на прод не выкачено)"]
+  other: ["feature/filters", "feature/zip-export", "feature/avito-xml", "fix-tnved", "backup-*", "yaFoto (влита в knigi)", "keshirovsniye — три слоя кэширования (локально, на прод не выкачено)", "front и htmlKnigi — влиты в main 2026-12-22 (077604d)"]
 ci: "не найдено в репозитории"
 # Хост и пользователь есть в README (раздел 15); паролей в архиве нет.
 server: "VDS (v3144166.hosted-by-vdsina.ru), каталог /home/<user>/ready, gunicorn + systemd"
@@ -45,4 +45,4 @@ gotchas:
   - "knigi/dist в git — править src/assets и пересобирать node scripts/build-site.js"
   - "upload_book_photos массово перезаписывает Book.photos — на проде только после pg_dump и явного «да»"
   - "Varnish на проде (2026-12-21): юнит Ubuntu 24.04 — Type=simple, поэтому в drop-in обязательны -F, -j unix,user=vcache и -S /etc/varnish/secret; varnishadm только через sudo и -S /etc/varnish/secret (иначе Authentication required); systemctl reload varnish не работает (varnishreload без -S) — только restart; кэш в памяти, потолок malloc,64m при RAM 961 МБ"
-last_commit: "2026-12-21 — main = origin/main = fede4a2 и он же на проде (e86b28c — витрина knigi: карточки-заглушки без фото на время загрузки каталога, 148 тестов, dist пересобран; fede4a2 — .clinerules: кодревью сабагентом, снят запрет на смену ветки). С 2026-12-21 на проде Varnish 7.1.1 (Ubuntu 24.04): nginx :443 → 127.0.0.1:6081 → nginx 127.0.0.1:8080 → gunicorn; backend healthy, TTL 120 с API / 5 мин страница; заказы GK-000001/2 удалены, остатки книг возвращены"
+last_commit: "2026-12-22 — main = origin/main = front = htmlKnigi = 077604d и он же на проде: merge front (шаг 3: превью WebP в карточке + ленивая карусель data-src/onerror; доки шага 4) и htmlKnigi (серверная страница книги /book/<id>/, переход /?book=<id>, sitemap с книгами и lastmod); шрифты файлами с хешем (1e98de8, 1e98de8 ранее был в main). Прод: git pull --ff-only → 077604d, без миграций и новых зависимостей; VCL обновлён (ветки /fonts/ и /book/), бэкап /tmp/ready.vcl.before-077604d, restart varnish + gunicorn; проверено: / 186 384 Б gzip HIT, /fonts/* 200 immutable, /book/729958/ 200 gzip HIT, 301 без слэша, 404 снятой, POST с CSRF 405, sitemap 835 loc, книг 727 074 / видимых 834; шаг 2 (thumbs WebP на S3) пропущен. Varnish 7.1.1: nginx :443 → 127.0.0.1:6081 → nginx 127.0.0.1:8080 → gunicorn; backend healthy; TTL 120 с API / 5 мин страница и /book/"
