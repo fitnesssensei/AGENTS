@@ -218,6 +218,17 @@
   ставит `Connection: close`; таймаут 15 с рвёт крупные фото — запускать с `YC_S3_TIMEOUT=60`
   (env перекрывает .env); на VDS 1 ядро, канал до S3 ~1–3 МБ/с.
 
+- Справочники витрины и VCL (2026-12-23, коммиты 476dcb8 + ebd5ae2): новый `/api/<справочник>/`
+  (как `authors`) обязательно добавить в обе регулярки VCL `^/api/(books|categories|authors|conditions)/`
+  (`vcl_backend_fetch` — `do_gzip`, `vcl_backend_response` — TTL 300s) и поправить литералы в
+  `admin_panel/tests_deploy_config.py`: тест `test_every_storefront_route_is_classified` падает, а без
+  VCL-ветки API не кэшируется. После `sudo cp deploy/varnish-ready.vcl /etc/varnish/ready.vcl` —
+  проверить `varnishd -C -f /etc/varnish/ready.vcl` и сделать **`sudo systemctl restart varnish`**
+  (`reload` не работает из-за `-S` в юните, кэш при рестарте очищается). Новый маршрут Django требует
+  `restart gunicorn` — иначе 404; старые воркеры к тому же держат закэшированный шаблон. Авторы в
+  данных: заглушки `Не указан`/`не указан`/`нет автора`, у части имён пробелы по краям — нормализовать
+  (`Trim`, сравнение в Python: SQLite `LOWER()` не понимает кириллицу). На проде 660 уникальных авторов.
+
 ## Правила проекта
 
 - В корне есть свои `.clinerules` и `.cline` — читать перед работой.
