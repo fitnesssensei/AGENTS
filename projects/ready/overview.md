@@ -66,3 +66,25 @@ cd knigi && node --test                            # 72 теста витрин�
 - Деплой: см. `projects/ready/architecture.md`, раздел 15 README и
   `deploy/nginx-ready.conf.example`.
 
+## 5Post (2026-12-24)
+
+Интеграция доставки 5Post (постамат/ПВЗ) в ветке `5post` (этапы 1–4 закоммичены;
+подготовка preprod и документация — отдельным коммитом). Подробно:
+`ready/deploy/5POST.md`.
+
+- Схема: `Order.fivepost_*`, `FivePostPoint`, миграция `0104`; способ доставки
+  `fivepost`; флаг `FIVEPOST_ENABLED` (по умолчанию `False`).
+- Клиент: `storefront/fivepost.py` (JWT, точки, заказы v3, статусы, отмена,
+  этикетка, склады); команда `fivepost_sync_points`.
+- API витрины: `/api/delivery/fivepost/config/`, `/api/delivery/fivepost/points/`;
+  заказ 5Post возвращает `delivery.point` и `track = order.number`.
+- Витрина `knigi`: пункт 5Post, виджет карты или запасной список точек,
+  валидация, экран «Спасибо»; тесты node — 222 pass.
+- Админка: `admin_panel/fivepost_service.py`, действия/кнопки создания,
+  обновления статуса, этикетки, отмены с подтверждением, письмо с треком;
+  команда `fivepost_sync_statuses`. Тесты Django — 502 OK.
+- Подготовка preprod: `FIVEPOST_WAREHOUSE_*`, `manage.py fivepost_check`,
+  `manage.py fivepost_create_warehouse`, шаблон `deploy/5post-preprod.env.example`.
+  Реальный E2E не запускался: нет API key, склада и тестовой точки 5Post.
+- Прод-выкат — только после preprod E2E, с явного «да» и после `pg_dump`;
+  откат — `FIVEPOST_ENABLED=False` + restart gunicorn.
