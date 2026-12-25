@@ -30,12 +30,22 @@
   проверять `nginx -T` и `ss -ltnp`, а не догадываться. Образец конфига для витрины
   лежит в `deploy/nginx-ready.conf.example` — это не действующий конфиг.
 
+## Скрипты и manage.py в FFFFAILSSSS/
+
+- Все `.py` из корня перенесены в `FFFFAILSSSS/`: `manage.py`, импортёры
+  (`import_ozon_books.py` и др.), отчёты, `tests_book_dims.py`. Запуск из корня:
+  `python FFFFAILSSSS/manage.py ...`; `manage.py` и скрипты с `django.setup()`
+  сами добавляют корень проекта в `sys.path`. Пути `JSONSS/`, `JSON/`, `vBaze/`,
+  `shops/` внутри скриптов относительные — запускать только из корня.
+- В `FFFFAILSSSS/` лежит `__init__.py`, поэтому `tests_book_dims.py` (22 теста)
+  по-прежнему входит в общий `manage.py test`; отдельно — `python FFFFAILSSSS/tests_book_dims.py`.
+
 ## Проверки
 
 - Тесты — Django TestCase в `admin_panel/tests.py` (25 штук), команда
-  `python manage.py test`. Тестов на legacy-скрипты импорта нет.
+  `python FFFFAILSSSS/manage.py test`. Тестов на legacy-скрипты импорта нет.
 - С 2026-12-08 добавлено приложение `storefront` и его `storefront/tests.py`
-  (30 тестов): `python manage.py test` → 55 тестов. Витрина дополнительно
+  (30 тестов): `python FFFFAILSSSS/manage.py test` → 55 тестов. Витрина дополнительно
   проверяется Node: `cd knigi && node --test` → 72 теста.
 
 ## Локальная база (проверено 2026-12-08)
@@ -44,7 +54,7 @@
   на таблицы: `permission denied for table admin_panel_book`. Django локально
   запускать с `DB_USER=<системный пользователь macOS>` — decouple читает
   переменные окружения раньше `.env`.
-- Миграции локально применяются (`DB_USER=... python manage.py migrate`), на
+- Миграции локально применяются (`DB_USER=... python FFFFAILSSSS/manage.py migrate`), на
   проде — только по решению человека.
 
 ## Витрина «Горы книг» (интеграция 2026-12-08)
@@ -64,7 +74,7 @@
   outer join`. В заказах блокировка берётся отдельным queryset без join.
 - Каталог витрины — только `is_published=True` + `stock > 0` + `price > 0`.
   Забыть про флаг = пустая витрина; на проде публиковать
-  `python manage.py publish_books --source ozon --limit N`.
+  `python FFFFAILSSSS/manage.py publish_books --source ozon --limit N`.
 - `Order.number` присваивается отдельным `UPDATE` после вставки (`GK-000123`):
   в момент `create()` поле ещё пустое, не удивляться `None` в логах.
 - Жанры и сохранность на витрине рисуются из `/api/categories/` и
@@ -147,7 +157,7 @@
 - Импортёр книг Ozon готов, но не запускался: `admin_panel/ozon_import.py` (логика) +
   `import_ozon_books.py` (CLI, `--dry-run/--limit/--force`). `--dry-run` базу не трогает.
   `bulk_create` не вызывает `Book.save()`, поэтому `isbn_digits` считается в `map_row`.
-- Тестов теперь 150; локальный прогон — `DB_USER=$(whoami) ./venv/bin/python manage.py test`.
+- Тестов теперь 150; локальный прогон — `DB_USER=$(whoami) ./venv/bin/python FFFFAILSSSS/manage.py test`.
 - Фото из выгрузки `shops/`: рядом с `01.jpg` macOS держит служебные `._01.jpg` (163 байта).
   При `tar`/`scp` они попадают на сервер и заливаются в бакет как «фото» — `scan_shops`
   их пропускает (`not path.name.startswith('.')`). Проверять размер объектов: мусор < 1 КБ.

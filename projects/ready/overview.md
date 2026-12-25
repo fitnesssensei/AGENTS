@@ -38,19 +38,19 @@ proxy-модели. Для витрины добавлены `Order`, `OrderItem
 python -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
 # создать .env по образцу .env.example
-python manage.py migrate
-python manage.py runserver
+python FFFFAILSSSS/manage.py migrate
+python FFFFAILSSSS/manage.py runserver
 ```
 
 Локально БД нужен явный пользователь: роль `postgres` из `.env` не имеет прав на
-таблицы — `DB_USER=<системный пользователь macOS> python manage.py migrate`.
-Демо-каталог витрины для локальной проверки: `python manage.py seed_demo_books`.
+таблицы — `DB_USER=<системный пользователь macOS> python FFFFAILSSSS/manage.py migrate`.
+Демо-каталог витрины для локальной проверки: `python FFFFAILSSSS/manage.py seed_demo_books`.
 
 ## Как проверять
 
 ```bash
-DB_USER=<локальный> python manage.py check
-DB_USER=<локальный> python manage.py test          # 55 тестов: admin_panel 25 + storefront 30
+DB_USER=<локальный> python FFFFAILSSSS/manage.py check
+DB_USER=<локальный> python FFFFAILSSSS/manage.py test          # 55 тестов: admin_panel 25 + storefront 30
 cd knigi && node --test                            # 72 теста витрины
 ```
 
@@ -83,8 +83,8 @@ cd knigi && node --test                            # 72 теста витрин�
 - Админка: `admin_panel/fivepost_service.py`, действия/кнопки создания,
   обновления статуса, этикетки, отмены с подтверждением, письмо с треком;
   команда `fivepost_sync_statuses`. Тесты Django — 502 OK.
-- Подготовка preprod: `FIVEPOST_WAREHOUSE_*`, `manage.py fivepost_check`,
-  `manage.py fivepost_create_warehouse`, шаблон `deploy/5post-preprod.env.example`.
+- Подготовка preprod: `FIVEPOST_WAREHOUSE_*`, `python FFFFAILSSSS/manage.py fivepost_check`,
+  `python FFFFAILSSSS/manage.py fivepost_create_warehouse`, шаблон `deploy/5post-preprod.env.example`.
   Реальный E2E не запускался: нет API key, склада и тестовой точки 5Post.
 - Прод-выкат — только после preprod E2E, с явного «да» и после `pg_dump`;
   откат — `FIVEPOST_ENABLED=False` + restart gunicorn.

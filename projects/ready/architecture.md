@@ -131,8 +131,8 @@ git push origin <ветка>            # сейчас витрина в вет�
 ssh <user>@<host> && cd /home/<user>/ready
 git pull origin <ветка> && source venv/bin/activate
 pg_dump ... > backup.sql           # обязательный бэкап: миграция 0097 меняет схему
-python manage.py check && python manage.py migrate --noinput
-python manage.py collectstatic --noinput
+python FFFFAILSSSS/manage.py check && python FFFFAILSSSS/manage.py migrate --noinput
+python FFFFAILSSSS/manage.py collectstatic --noinput
 sudo systemctl restart gunicorn
 ```
 
