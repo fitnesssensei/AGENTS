@@ -81,11 +81,25 @@ management-команды → БД `Book` → админка (правка, фо
 |---|---|---|---|
 | 1. HTTP | `storefront/views.py`, `storefront/middleware.py` | страницы `knigi/dist` с `ETag` (mtime+размер) и `Last-Modified`, 304 без тела; gzip только для витрины и `/api/` | пересборка `dist` меняет mtime → новый ETag |
 | 2. API | `storefront/api.py` | готовые ответы `/api/books/`, `/api/books/<pk>/`, `/api/categories/`, `/api/conditions/` в `django.core.cache` + `ETag`/304 | ключ содержит отпечаток каталога (число видимых книг + `max(updated_at)`); `queryset.update()` ждёт `STOREFRONT_CATALOG_CACHE_TTL`=120 с |
-| 3. Браузер | `knigi/assets/js/api.js`, `shop.js` | первая страница каталога и фильтры в `localStorage` (`gory-knig:cache:v1:*`, TTL 10 мин, ≤300 КБ) | `onUpdate` перерисовывает свежими данными; `clearCache()` после заказа; перезапрос каталога перед оформлением |
+| 3. Браузер | `knigi/assets/js/api.js`, `shop.js` | первая страница каталога и фильтры в `localStorage` (`gory-knig:cache:v3:*`, TTL 10 мин, ≤700 КБ) | `onUpdate` перерисовывает свежими данными; `clearCache()` после заказа (чистит все `gory-knig:cache:*`); перезапрос каталога перед оформлением |
 
 Замеры локально (Playwright, 1280×800): первый `.book-card` на 92–174 мс, повторная
 загрузка 28–30 мс; при перезагрузке документ и все три ответа API отдаются как 304.
 GZipMiddleware ограничен витриной/API: в админке CSRF-токены (риск BREACH).
+
+### Свежие правки витрины (2026-12-25)
+
+- Превью в корзине и избранном: `previewPhoto` (`thumbs[0]` → `photo` →
+  `photos[0]`), `cartItemCoverMarkup`, при ошибке загрузки `onPhotoError`
+  подменяет миниатюру оригиналом по `data-full`; без фото — обложка-заглушка
+  с названием (`cover__title`).
+- Описание книги `desc` отдаётся целиком, без прежней обрезки до 400 знаков:
+  полный текст в каталоге, рекомендациях, детальной книге и на `/book/<id>/`.
+  Ответ `/api/books/?page_size=60` на проде — ~356 КБ (60 книг, max `desc`
+  1801 знак); браузерный кэш поднят до `v3`, лимит `CACHE_MAX_CHARS` — 700 КБ.
+- После правок `dist` пересобран; на проде выкачен `90a30e4`, нужны Varnish
+  `ban` (`/`, `/index.html`, `^/api/`) и рестарт gunicorn при изменении
+  Python-кода.
 
 
 ## Маршруты (`shop_admin/urls.py`)
@@ -115,7 +129,7 @@ GZipMiddleware ограничен витриной/API: в админке CSRF-�
 |---|---|---|
 | `SHOWCASE_DIST_DIR` | `BASE_DIR/knigi/dist` | откуда брать собранные страницы |
 | `SHOWCASE_MAX_AGE` | `0` | `Cache-Control` страниц; 0 — no-cache |
-| `STOREFRONT_PAGE_SIZE` | `24` | размер страницы каталога |
+| `STOREFRONT_PAGE_SIZE` | `30` | размер страницы каталога |
 | `STOREFRONT_MAX_PAGE_SIZE` | `60` | потолок `page_size` |
 | `STOREFRONT_CACHE_TTL` | `300` | кэш списков жанров/сохранности (LocMemCache) |
 | `STOREFRONT_ORDER_RATE_LIMIT` | `5` | заказов с одного IP в минуту |
@@ -126,10 +140,10 @@ GZipMiddleware ограничен витриной/API: в админке CSRF-�
 
 ```bash
 # локально
-git push origin <ветка>            # сейчас витрина в ветке knigi, не в main
+git push origin main              # прод-ветка — main (на сервере 90a30e4, 2026-12-25)
 # на сервере (README, раздел 15)
 ssh <user>@<host> && cd /home/<user>/ready
-git pull origin <ветка> && source venv/bin/activate
+git pull origin main && source venv/bin/activate
 pg_dump ... > backup.sql           # обязательный бэкап: миграция 0097 меняет схему
 python FFFFAILSSSS/manage.py check && python FFFFAILSSSS/manage.py migrate --noinput
 python FFFFAILSSSS/manage.py collectstatic --noinput
@@ -137,7 +151,7 @@ sudo systemctl restart gunicorn
 ```
 
 Сервер: VDS, 1 vCPU / 961 МБ RAM / диск 10 ГБ (занят ~64 %), адрес и пользователь
-описаны в README (раздел 15) — без паролей, `servers/` пока не заполнен.
-Веб-сервер — gunicorn под systemd; чем отдаётся статика сейчас, в репозитории не
-зафиксировано (см. `projects/ready/gotchas.md`).
+описаны в README (раздел 15) — без паролей, карточка сервера —
+`servers/vds-ready.md`. Веб-сервер — gunicorn под systemd; чем отдаётся статика
+сейчас, в репозитории не зафиксировано (см. `projects/ready/gotchas.md`).
 

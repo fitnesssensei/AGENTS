@@ -9,7 +9,7 @@ stack:
   framework: Django 5.1.4
   orm: Django ORM
   extra: openpyxl (Excel и шаблон Ozon), python-decouple (.env), PyYAML, boto3 1.44.7 (фото в Yandex Object Storage); витрина knigi — статический HTML+JS (Node только для сборки)
-  tests: "Django TestCase — 171 тест (admin_panel 125 + storefront 46); Node — 145 тестов в knigi/"
+  tests: "Django TestCase — 566 тестов (2026-12-25, admin_panel + storefront + FFFFAILSSSS); Node — 271 тест в knigi/"
 apps:
   admin_panel: "каталог Book (~60 полей, isbn_2), Category, OzonTemplate, прокси ManualBook/EksmoBook/OzonBook, группа «Магазин» в индексе (заказы витрины Order/OrderItem, Subscription, «Книги из Ozon»)"
   storefront: "витрина «Горы книг»: JSON API /api/* без DRF и отдача knigi/dist по /"

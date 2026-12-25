@@ -1,7 +1,8 @@
 # ready — обзор
 
 Статус утверждений: проверено по README, `requirements.txt`, `settings.py`, дереву
-репозитория и git-веткам 2026-11-21; состояние витрины проверено запуском 2026-12-08.
+репозитория и git-веткам 2026-11-21; состояние витрины проверено запуском 2026-12-08;
+последние правки витрины и прод-выкат проверены 2026-12-25.
 
 ## Что делает
 
@@ -50,21 +51,39 @@ python FFFFAILSSSS/manage.py runserver
 
 ```bash
 DB_USER=<локальный> python FFFFAILSSSS/manage.py check
-DB_USER=<локальный> python FFFFAILSSSS/manage.py test          # 55 тестов: admin_panel 25 + storefront 30
-cd knigi && node --test                            # 72 теста витрины
+DB_USER=<локальный> python FFFFAILSSSS/manage.py test          # 566 тестов (2026-12-25)
+cd knigi && node --test                            # 271 тест витрины (2026-12-25)
 ```
 
-Прогон выполнялся 2026-12-08: 55/55 Django, 72/72 Node, `check` без замечаний,
-`makemigrations --check` — «No changes detected».
+Прогон 2026-12-25: 566/566 Django, 271/271 Node, `check` без замечаний.
 
 ## Ветки и прод
 
-- `main` — рабочая ветка; `production` — состояние, совпадающее с сервером
-  (в репозитории также несколько backup-веток).
-- `knigi` — ветка с витриной и её интеграцией (коммиты `95fea1f`, `099f807`,
-  `e77849c`, `21d1505`); в `main` пока не слита.
+- `main` — рабочая и прод-ветка: на сервере `90a30e4` (2026-12-25); `production` —
+  историческая ветка состояния сервера (в репозитории также backup-ветки).
+- Ветка `knigi` влита в `main` (8d6994f), отдельно её деплоить не нужно.
+- `manage.py` и скрипты лежат в `FFFFAILSSSS/`; на сервере команды запускать как
+  `python FFFFAILSSSS/manage.py ...`.
 - Деплой: см. `projects/ready/architecture.md`, раздел 15 README и
   `deploy/nginx-ready.conf.example`.
+
+## Витрина: правки 2026-12-25
+
+- `6814977` — превью фото в корзине и избранном: `previewPhoto`
+  (`thumbs[0]` → `photo` → `photos[0]`), `cartItemCoverMarkup`, `data-full` и
+  `onPhotoError`; без фото — обложка с названием; тесты Node 269.
+- `90a30e4` — полное описание книги без обрезки до 400 знаков: `desc` в
+  `storefront/serializers.py` всегда полный (каталог, рекомендации, детальная
+  книга, `/book/<id>/`); в `knigi/assets/js/api.js` `CACHE_VERSION='v3'`,
+  `CACHE_MAX_CHARS=700 КБ`, `clearCache()` чистит все версии `gory-knig:cache:*`;
+  тесты 566 Django / 271 Node; журнал — `ready/knigi/knigi.md` §33–34.
+- Прод выкачен на `90a30e4` 25.12.2026: бэкап
+  `~/backup_shop_admin_db_2026-12-25_90a30e4.sql.gz` (241M, `gzip -t` OK),
+  `git pull --ff-only`, `manage.py check`, `systemctl restart gunicorn`,
+  Varnish `ban` для `^/api/`, `/`, `/index.html`.
+- Проверка прода: `/api/books/?page_size=60` — 200, 355 902 Б, `max_desc=1801`,
+  54 ответа >400 знаков, поля `desc_truncated` нет; главная 200, в HTML
+  `CACHE_VERSION='v3'` и `CACHE_MAX_CHARS=700 * 1024`; в логах gunicorn 0 ошибок.
 
 ## 5Post (2026-12-24)
 

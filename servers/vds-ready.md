@@ -23,10 +23,16 @@ ssh <user>@<host>              # на сервер
 cd /home/<user>/ready
 git pull origin main
 source venv/bin/activate
-python manage.py migrate --noinput
-python manage.py collectstatic --noinput
+python FFFFAILSSSS/manage.py check
+python FFFFAILSSSS/manage.py migrate --noinput
+python FFFFAILSSSS/manage.py collectstatic --noinput
 sudo systemctl restart gunicorn
 ```
+
+`manage.py` лежит в `FFFFAILSSSS/` (перенос из корня 2026-12-25). После
+пересборки `knigi/dist` или изменений API — сброс кэша Varnish (`ban` для `/`,
+`/index.html`, `^/api/`, см. `ready/deploy/VARNISH.md`). На сервере 2026-12-25
+выкачен `main` = `90a30e4`.
 
 ## Правила для агента
 
